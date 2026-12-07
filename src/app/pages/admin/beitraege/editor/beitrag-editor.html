@@ -408,6 +408,7 @@
                    Download-Liste oder Titel eines Links. -->
               @if (type(block.kind).multiline) {
                 <textarea
+                  #textField
                   class="block-text"
                   [class.is-quote]="block.kind === 'quote'"
                   rows="4"
@@ -416,6 +417,65 @@
                   [attr.placeholder]="type(block.kind).placeholder"
                   [attr.aria-label]="type(block.kind).label"
                 ></textarea>
+
+                <!-- Links im Fliesstext: nur beim Text-Baustein. Der Link-
+                     Baustein bleibt für Verweise, die für sich stehen. -->
+                @if (block.kind === 'text') {
+                  @if (linkDraft()?.uid === block.uid) {
+                    <div class="link-form" role="group" aria-label="Link einfügen">
+                      <input
+                        type="text"
+                        class="link-input"
+                        [(ngModel)]="linkLabel"
+                        (keydown)="onLinkKey(block, $event)"
+                        placeholder="Linktext, z. B. Merkblatt"
+                        aria-label="Linktext"
+                        maxlength="200"
+                      />
+                      <input
+                        [id]="'link-url-' + block.uid"
+                        type="text"
+                        class="link-input link-input-url"
+                        [(ngModel)]="linkUrl"
+                        (keydown)="onLinkKey(block, $event)"
+                        placeholder="https://… oder /beitraege oder name@schule.ch"
+                        aria-label="Adresse des Links"
+                        maxlength="500"
+                      />
+                      <button type="button" class="link-btn-main" (click)="applyLink(block)">Einfügen</button>
+                      <button type="button" class="link-btn-plain" (click)="cancelLink()">Abbrechen</button>
+                      @if (linkError()) {
+                        <p class="link-error" role="alert">{{ linkError() }}</p>
+                      }
+                    </div>
+                  } @else {
+                    <div class="link-tool">
+                      <!-- mousedown verhindern: sonst verliert das Textfeld
+                           den Fokus, bevor die Markierung gelesen ist. -->
+                      <button
+                        type="button"
+                        class="link-btn-plain"
+                        (mousedown)="$event.preventDefault()"
+                        (click)="startLink(block, textField)"
+                      >
+                        Link einfügen
+                      </button>
+                      <span class="block-hint">
+                        Wort markieren, dann «Link einfügen». Im Text steht danach
+                        <code>[Wort](Adresse)</code>, auf der Website ist das Wort anklickbar.
+                      </span>
+                    </div>
+                  }
+                  @if (linksIn(block.text); as links) {
+                    @if (links.length) {
+                      <ul class="link-list" aria-label="Links in diesem Absatz">
+                        @for (link of links; track $index) {
+                          <li><strong>{{ link.text }}</strong> → {{ link.href }}</li>
+                        }
+                      </ul>
+                    }
+                  }
+                }
               } @else {
                 <input
                   type="text"

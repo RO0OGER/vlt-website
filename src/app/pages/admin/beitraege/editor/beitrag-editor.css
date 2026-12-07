@@ -1136,3 +1136,74 @@ select:focus {
 .size-warning {
   color: #8a5a00;
 }
+
+/* ── Links im Fliesstext ──────────────────────────────────────
+   Werkzeug unter dem Textfeld des Text-Bausteins. */
+.link-tool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.link-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--vlt-rule);
+  border-radius: 8px;
+  background: var(--vlt-card);
+}
+
+.link-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid var(--vlt-rule);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.link-input-url {
+  flex-basis: 240px;
+}
+
+.link-btn-main,
+.link-btn-plain {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.link-btn-main {
+  border: 0;
+  background: var(--vlt-nav);
+  color: #fff;
+}
+
+.link-btn-plain {
+  border: 1px solid var(--vlt-rule);
+  background: #fff;
+  color: var(--vlt-text);
+}
+
+.link-error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: #b42318;
+}
+
+.link-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--vlt-muted);
+  overflow-wrap: anywhere;
+}

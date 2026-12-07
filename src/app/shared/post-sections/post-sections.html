@@ -141,8 +141,12 @@
           }
         }
         @default {
+          <!-- Fliesstext mit Links im Satz. Jedes Stueck wird gebunden,
+               nie als HTML eingesetzt (siehe shared/inline-links.ts).
+               Auf einer Zeile, damit kein Leerraum zwischen Wort und
+               Satzzeichen entsteht. -->
           @if (s.text) {
-            <p class="section-text">{{ s.text }}</p>
+            <p class="section-text">@for (part of s.parts; track $index) {@if (part.href) {<a class="section-inline-link" [href]="part.href" [attr.target]="part.external ? '_blank' : null" [attr.rel]="part.external ? 'noopener' : null">{{ part.text }}</a>} @else {{{ part.text }}}}</p>
           }
           <ng-container *ngTemplateOutlet="bilder; context: { $implicit: s }" />
         }

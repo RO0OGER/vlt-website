@@ -21,6 +21,24 @@
   text-wrap: pretty;
 }
 
+/* Link mitten im Satz: erkennbar, ohne den Lesefluss zu stoeren. */
+.section-inline-link {
+  color: var(--vlt-nav);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.section-inline-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.section-inline-link:focus-visible {
+  outline: 2px solid var(--vlt-nav);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* ── Zwischentitel ────────────────────────────────────────────
    Gliedert lange Beitraege. Der Abstand nach oben ist groesser als
    der nach unten, damit der Titel zu dem gehoert, was folgt. */

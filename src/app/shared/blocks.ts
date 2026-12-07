@@ -1,4 +1,5 @@
 import { AdminBlock, AdminMedia } from './admin-api';
+import { stripInlineLinks } from './inline-links';
 
 /**
  * Die Bausteine, aus denen ein Beitrag zusammengesetzt wird.
@@ -495,7 +496,7 @@ export function blockSummary(block: EditorBlock): string {
       if (block.location === null) return 'Noch kein Standort';
       return block.text.trim() || 'Standort gesetzt';
     default: {
-      const text = block.text.trim();
+      const text = stripInlineLinks(block.text).trim();
       if (text !== '') {
         return text.length > 80 ? `${text.slice(0, 80)}…` : text;
       }

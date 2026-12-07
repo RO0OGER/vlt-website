@@ -43,6 +43,13 @@ import {
   toPayloadBlocks,
 } from '../../../../shared/blocks';
 import { todayIso } from '../../../../shared/dates';
+import {
+  TextPart,
+  formatInlineLink,
+  isAllowedLinkTarget,
+  normalizeLinkTarget,
+  parseInlineLinks,
+} from '../../../../shared/inline-links';
 import { GeoResult, Geocoder, LatLng } from '../../../../shared/map/geo';
 import { MapView } from '../../../../shared/map/map-view';
 import { MediaPicker } from '../../../../shared/media-picker/media-picker';
@@ -444,6 +451,78 @@ export class BeitragEditor {
   /** Setzt den Text eines Blocks. */
   setText(uid: number, text: string): void {
     this.patch(uid, (block) => ({ ...block, text }));
+  }
+
+  // ── Links im Fliesstext ────────────────────────────────────
+
+  /**
+   * Der Link, der gerade eingefuegt wird: in welchem Baustein und an welcher
+   * Stelle des Textes. Die Stelle wird beim Klick auf «Link einfügen»
+   * festgehalten – danach liegt der Fokus im Adressfeld, und die Markierung
+   * im Textfeld waere nicht mehr zu lesen.
+   */
+  readonly linkDraft = signal<{ uid: number; start: number; end: number } | null>(null);
+  /** Linktext und Adresse im kleinen Formular unter dem Textfeld. */
+  linkLabel = '';
+  linkUrl = '';
+  readonly linkError = signal('');
+
+  /** Oeffnet das Link-Formular; markierter Text wird zum Linktext. */
+  startLink(block: EditorBlock, field: HTMLTextAreaElement): void {
+    const start = field.selectionStart ?? block.text.length;
+    const end = field.selectionEnd ?? start;
+    this.linkLabel = block.text.slice(start, end).trim();
+    this.linkUrl = '';
+    this.linkError.set('');
+    this.linkDraft.set({ uid: block.uid, start, end });
+    // Gleich ins Adressfeld: das ist das, was jetzt fehlt.
+    setTimeout(() => document.getElementById(`link-url-${block.uid}`)?.focus());
+  }
+
+  cancelLink(): void {
+    this.linkDraft.set(null);
+    this.linkError.set('');
+  }
+
+  /** Setzt [Linktext](Adresse) an die festgehaltene Stelle. */
+  applyLink(block: EditorBlock): void {
+    const draft = this.linkDraft();
+    if (!draft || draft.uid !== block.uid) return;
+
+    const label = this.linkLabel.trim();
+    const href = normalizeLinkTarget(this.linkUrl);
+    if (label === '') {
+      this.linkError.set('Bitte einen Linktext angeben – das Wort, das im Text anklickbar sein soll.');
+      return;
+    }
+    if (!isAllowedLinkTarget(href)) {
+      this.linkError.set(
+        'Die Adresse muss mit https:// beginnen, eine E-Mail-Adresse sein oder mit / auf eine Seite dieser Website zeigen.',
+      );
+      return;
+    }
+
+    const text = block.text;
+    const link = formatInlineLink(label, href);
+    this.setText(block.uid, text.slice(0, draft.start) + link + text.slice(draft.end));
+    this.cancelLink();
+  }
+
+  /** Enter im Formular fuegt ein, Escape bricht ab – ohne den Beitrag abzuschicken. */
+  onLinkKey(block: EditorBlock, event: KeyboardEvent): void {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.applyLink(block);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.cancelLink();
+    }
+  }
+
+  /** Die Links eines Absatzes – zur Kontrolle unter dem Textfeld. */
+  linksIn(text: string): TextPart[] {
+    return parseInlineLinks(text).filter((part) => part.href !== '');
   }
 
   /** Setzt die Adresse eines Link-Bausteins. */

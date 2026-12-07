@@ -11,6 +11,7 @@ import {
   ApiTable,
 } from './content-api';
 import { MONTHS_DE_SHORT, formatDateLong, formatDateWithWeekday, formatTimeRange } from './dates';
+import { TextPart, parseInlineLinks } from './inline-links';
 import { directionsToAddress, directionsUrl, openStreetMapUrl } from './map/geo';
 
 /**
@@ -97,6 +98,11 @@ export interface MapSpot {
 export interface SectionView {
   kind: ApiSectionKind;
   text: string;
+  /**
+   * Der Text in Stuecken, mit den Links im Fliesstext ([Wort](Adresse)).
+   * Nur bei Fliesstext gefuellt; die anderen Arten zeigen text unveraendert.
+   */
+  parts: TextPart[];
   images: ViewImage[];
   /** Ziel des Link-Abschnitts; bei allen anderen Arten leer. */
   href: string;
@@ -276,6 +282,7 @@ function toSectionView(s: ApiSection): SectionView {
     // Aeltere Antworten ohne kind gelten als Fliesstext.
     kind: s.kind ?? 'text',
     text: s.text,
+    parts: (s.kind ?? 'text') === 'text' ? parseInlineLinks(s.text) : [],
     images: s.images.map((img) => toViewImage(img)),
     href,
     linkLabel: s.text.trim() || href,
@@ -298,6 +305,7 @@ export function textSection(text: string): SectionView {
   return {
     kind: 'text',
     text,
+    parts: [{ text, href: '', external: false }],
     images: [],
     href: '',
     linkLabel: '',
