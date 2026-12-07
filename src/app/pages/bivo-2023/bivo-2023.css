@@ -102,12 +102,6 @@ h1 {
   flex: 1;
 }
 
-.pdf-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--vlt-primary);
-}
-
 .download-info {
   display: flex;
   flex-direction: column;

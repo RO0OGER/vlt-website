@@ -1,15 +1,15 @@
 <section class="bivo-section">
   <div class="vlt-container">
     <!-- Seitentitel -->
-    <h1>BIVO 2022</h1>
+    <h1>BiVo 2023</h1>
 
     <!-- Hauptüberschrift -->
     <h2 class="main-heading">So bleibt die kaufmännische Grundbildung zukunftstauglich</h2>
 
     <!-- Quellenangabe -->
-    <p class="source">Quelle SKKAB</p>
+    <p class="source">Quelle <a href="https://www.skkab.ch" target="_blank" rel="noopener noreferrer">SKKAB</a></p>
 
-    <!-- Einleitungstext -->
+    <!-- Einleitungstext: TODO durch den neuen Text zur BiVo 2023 ersetzen, sobald er da ist -->
     <div class="intro-section">
       <p>
         Die Arbeitswelt verändert sich rasant. Deshalb werden Bildungsverordnung
@@ -26,38 +26,20 @@
       </p>
     </div>
 
-    <!-- Downloadbereich -->
+    <!-- Links -->
     <div class="downloads-section">
-      <h3 class="downloads-heading">Downloadbereich</h3>
+      <h3 class="downloads-heading">Links</h3>
 
       <div class="downloads-list">
-        @for (doc of downloads; track doc.filename) {
+        @for (link of links; track link.url) {
           <div class="download-card">
-            <div class="download-header">
-              <!-- PDF Icon -->
-              <svg class="pdf-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path
-                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-8-6z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <line x1="8" y1="13" x2="16" y2="13" stroke="currentColor" stroke-width="2" />
-                <line x1="8" y1="17" x2="12" y2="17" stroke="currentColor" stroke-width="2" />
-              </svg>
-
-              <!-- Title and Subtitle -->
-              <div class="download-info">
-                <div class="download-title">{{ doc.title }}</div>
-                <div class="download-subtitle">{{ doc.subtitle }}</div>
-              </div>
+            <div class="download-info">
+              <div class="download-title">{{ link.title }}</div>
+              <div class="download-subtitle">{{ link.subtitle }}</div>
             </div>
 
-            <!-- Download Button -->
-            <a [href]="doc.filename" [download]="doc.filename" class="btn btn-primary download-btn">
-              PDF herunterladen
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary download-btn">
+              Zur Website
             </a>
           </div>
         }
@@ -66,7 +48,7 @@
 
     <!-- Weiterführender Link -->
     <div class="info-link-section">
-      <a href="#" class="info-link">Weitere Informationen zur BIVO 2022</a>
+      <a href="#" class="info-link">Weitere Informationen zur BiVo 2023</a>
     </div>
   </div>
 </section>

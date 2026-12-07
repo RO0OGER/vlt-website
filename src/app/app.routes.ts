@@ -82,11 +82,13 @@ export const routes: Routes = [
     title: 'SAB – Verband',
   },
   {
-    path: 'bivo-2022',
+    path: 'bivo-2023',
     loadComponent: () =>
-      import('./pages/bivo-2022/bivo-2022').then((m) => m.Bivo2022),
-    title: 'BIVO 2022 – Verband',
+      import('./pages/bivo-2023/bivo-2023').then((m) => m.Bivo2023),
+    title: 'BiVo 2023 – Verband',
   },
+  // Alte Adresse, damit Lesezeichen und Links weiter funktionieren
+  { path: 'bivo-2022', redirectTo: 'bivo-2023', pathMatch: 'full' },
   {
     path: 'qv-pruefungen',
     loadComponent: () =>

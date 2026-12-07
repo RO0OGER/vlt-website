@@ -31,7 +31,7 @@ export const NAV: NavItem[] = [
       { t: 'Kooperation mit ECDL', d: 'Digitale Kompetenznachweise', link: '/ecdl-kooperation' },
       { t: 'Kooperation mit Verlagen', d: 'Lehrmittel und Fachliteratur', link: '/verlag-kooperation' },
       { t: 'SAB', d: 'Schweizerische Arbeitsgemeinschaft', link: '/sab' },
-      { t: 'BIVO 2022', d: 'Bildungsverordnung Kaufleute', link: '/bivo-2022' },
+      { t: 'BiVo 2023', d: 'Bildungsverordnung Kaufleute', link: '/bivo-2023' },
       { t: 'QV-Prüfungen', d: 'Qualifikationsverfahren', link: '/qv-pruefungen' },
       { t: 'Lehrplan 21', d: 'Begleitung der Umsetzung', link: '/lehrplan-21' },
       { t: 'Corporate Wording', d: 'Sprachliche Standards', link: '/corporate-wording' },

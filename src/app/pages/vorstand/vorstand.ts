@@ -55,7 +55,7 @@ export class Vorstand {
     },
     {
       name: 'Cornelia Knöpfel',
-      ikaFunction: 'IKA Lehrperson',
+      ikaFunction: 'VLT-Lehrperson',
       school: { name: 'Berufsbildungszentrum Herisau', url: 'https://www.berufsschule.ch/' },
       email: 'cornelia.knoepfel@berufsschule.ch',
       photo: '/vorstand/Cornelia-Knöpfel.jpeg',

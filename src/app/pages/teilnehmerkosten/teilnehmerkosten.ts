@@ -16,7 +16,7 @@ interface PriceRow {
 export class Teilnehmerkosten {
   readonly prices: PriceRow[] = [
     {
-      event: 'IKA-Workshop',
+      event: 'VLT-Workshop',
       neither: 'CHF 290.–',
       eitherOne: 'CHF 230.–',
       both: 'CHF 200.–',
