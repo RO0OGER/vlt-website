@@ -441,6 +441,91 @@ export function apiErrorText(error: unknown, fallback = 'Das hat nicht geklappt.
   return typeof message === 'string' && message !== '' ? message : fallback;
 }
 
+/** Hoechste Bildgroesse, die die API annimmt (UPLOAD_MAX_BYTES in admin.php). */
+export const UPLOAD_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+/** Hoechste Dokumentgroesse, die die API annimmt (UPLOAD_DOC_MAX_BYTES). */
+export const UPLOAD_DOC_MAX_BYTES = 20 * 1024 * 1024;
+
+/**
+ * Meldung fuer einen fehlgeschlagenen Upload.
+ *
+ * Schickt die API eine eigene Meldung mit (falsches Format, zu gross …),
+ * steht genau die da. Bricht die Anfrage aber vorher ab – Verbindung weg,
+ * Anmeldung abgelaufen, der Webserver weist die Datei zurueck, bevor PHP sie
+ * sieht –, kommt kein JSON zurueck. Dann stand bisher nur "liess sich nicht
+ * hochladen" da, und niemand wusste, woran es lag. Hier bekommt jeder dieser
+ * Faelle einen eigenen Satz mit dem, was man dagegen tun kann.
+ */
+export function uploadErrorText(error: unknown): string {
+  const fromApi = apiErrorText(error, '');
+  const status = (error as { status?: unknown } | null)?.status;
+
+  if (status === 401) {
+    return 'Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich neu an und laden Sie die Datei nochmals hoch.';
+  }
+  if (fromApi !== '') {
+    return fromApi;
+  }
+  switch (status) {
+    case 0:
+      return 'Keine Verbindung zum Server. Bitte prüfen Sie die Internetverbindung und versuchen Sie es nochmals.';
+    case 403:
+      return 'Der Server hat die Datei abgewiesen. Bitte versuchen Sie es mit einer anderen Datei oder melden Sie sich beim Webmaster.';
+    case 413:
+      return 'Die Datei ist zu gross für den Server. Bitte verkleinern Sie sie und versuchen Sie es nochmals.';
+    default:
+      return typeof status === 'number' && status >= 500
+        ? `Fehler auf dem Server (Code ${status}). Die Datei wurde nicht gespeichert. Bitte versuchen Sie es später nochmals.`
+        : 'Die Datei liess sich nicht hochladen. Bitte versuchen Sie es nochmals.';
+  }
+}
+
+/** Bildtypen, die die API annimmt (UPLOAD_TYPES in admin.php). */
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+const DOCUMENT_EXTENSIONS = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
+
+/**
+ * Prueft eine Datei vor dem Hochladen gegen die Grenzen der API.
+ *
+ * Nur, was die API sicher ablehnen wuerde: falsches Format und Uebergroesse.
+ * Kleine oder schmale Bilder gehen durch – die Empfehlung beim Upload-Feld
+ * ist eine Empfehlung, keine Sperre. Der Server prueft danach ohnehin
+ * selbst; das hier erspart nur das Warten auf eine sichere Absage.
+ *
+ * @returns die Meldung, oder '' wenn die Datei hochgeladen werden kann.
+ */
+export function checkUploadFile(file: File, kind: MediaKind): string {
+  const ext = (file.name.split('.').pop() ?? '').toLowerCase();
+
+  if (file.size === 0) {
+    return 'Die Datei ist leer. Bitte wählen Sie sie nochmals aus.';
+  }
+
+  if (kind === 'document') {
+    if (!DOCUMENT_EXTENSIONS.includes(ext)) {
+      return 'Nur PDF, Word, Excel und PowerPoint werden angenommen.';
+    }
+    if (file.size > UPLOAD_DOC_MAX_BYTES) {
+      return 'Das Dokument ist zu gross (höchstens 20 MB).';
+    }
+    return '';
+  }
+
+  // Manche Browser melden keinen Typ – dann entscheidet die Endung.
+  const typeOk = file.type !== '' ? IMAGE_TYPES.includes(file.type) : IMAGE_EXTENSIONS.includes(ext);
+  if (!typeOk) {
+    if (ext === 'heic' || ext === 'heif' || file.type === 'image/heic' || file.type === 'image/heif') {
+      return 'iPhone-Fotos im Format HEIC werden nicht angenommen. Bitte als JPG speichern (z. B. per Teilen → «Als JPEG sichern» oder in den iPhone-Einstellungen unter Kamera → Formate → «Maximale Kompatibilität») und nochmals hochladen.';
+    }
+    return 'Dieses Dateiformat wird nicht angenommen. Bitte ein Bild als JPG oder PNG hochladen.';
+  }
+  if (file.size > UPLOAD_IMAGE_MAX_BYTES) {
+    return 'Das Bild ist zu gross (höchstens 8 MB). Bitte verkleinern Sie es und versuchen Sie es nochmals.';
+  }
+  return '';
+}
+
 /**
  * Liest die Fundstellen aus einer abgelehnten Bildloeschung (409).
  *

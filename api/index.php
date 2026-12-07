@@ -553,8 +553,8 @@ function showPost(PDO $db, string $slug, string $base, string $type = 'post'): v
     foreach ($sections as $section) {
         $id = (int) $section['id'];
         $sectionData[] = [
-            // Art des Bausteins: text, heading, quote, image, gallery, table,
-            // document, link, map. Beitraege aus der Migration haben
+            // Art des Bausteins: text, heading, quote, image, gallery, logos,
+            // table, document, link, map. Beitraege aus der Migration haben
             // durchgehend "text".
             'kind'      => $section['kind'],
             'text'      => $section['text'],

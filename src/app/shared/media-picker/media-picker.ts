@@ -12,7 +12,15 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { AdminApi, AdminMedia, MediaKind, apiErrorText, mediaUsedBy } from '../admin-api';
+import {
+  AdminApi,
+  AdminMedia,
+  MediaKind,
+  apiErrorText,
+  checkUploadFile,
+  mediaUsedBy,
+  uploadErrorText,
+} from '../admin-api';
 
 /** Was die Auswahl in ihrer jeweiligen Betriebsart beschriftet und annimmt. */
 const WORDING: Record<MediaKind, {
@@ -22,6 +30,8 @@ const WORDING: Record<MediaKind, {
   describe: string;
   upload: string;
   uploading: string;
+  /** Empfehlung unter dem Upload-Feld. Keine Sperre – siehe checkUploadFile. */
+  hint: string;
   accept: string;
   empty: string;
   nothingFound: string;
@@ -34,6 +44,7 @@ const WORDING: Record<MediaKind, {
     describe: 'Bildtext (für Screenreader)',
     upload: 'Bild hochladen',
     uploading: 'Wird hochgeladen …',
+    hint: 'JPG oder PNG, mindestens 1200 px breit, maximal 4 MB.',
     accept: 'image/jpeg,image/png,image/webp,image/gif',
     empty: 'Es sind noch keine Bilder vorhanden. Laden Sie oben das erste hoch.',
     nothingFound: 'Kein Bild passt zu dieser Suche.',
@@ -46,6 +57,7 @@ const WORDING: Record<MediaKind, {
     describe: 'Bezeichnung (wird als Linktext vorgeschlagen)',
     upload: 'Dokument hochladen',
     uploading: 'Wird hochgeladen …',
+    hint: 'PDF, Word, Excel oder PowerPoint, maximal 20 MB.',
     accept: '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx',
     empty: 'Es sind noch keine Dokumente vorhanden. Laden Sie oben das erste hoch.',
     nothingFound: 'Kein Dokument passt zu dieser Suche.',
@@ -205,6 +217,17 @@ export class MediaPicker implements OnInit, AfterViewInit {
     if (!file) return;
 
     this.error.set('');
+    this.usedBy.set([]);
+
+    // Was die API sicher abweisen wuerde, gar nicht erst schicken – und
+    // gleich sagen, warum.
+    const problem = checkUploadFile(file, this.kind());
+    if (problem !== '') {
+      input.value = '';
+      this.error.set(problem);
+      return;
+    }
+
     this.uploading.set(true);
 
     this.api.upload(file, this.uploadAlt.trim(), this.kind()).subscribe({
@@ -220,7 +243,9 @@ export class MediaPicker implements OnInit, AfterViewInit {
       error: (err) => {
         this.uploading.set(false);
         input.value = '';
-        this.error.set(apiErrorText(err, 'Die Datei liess sich nicht hochladen.'));
+        // Mit Dateiname: wer mehrere Bilder nacheinander hochlaedt, soll
+        // wissen, welches nicht angekommen ist.
+        this.error.set(`«${file.name}» wurde nicht hochgeladen. ${uploadErrorText(err)}`);
       },
     });
   }

@@ -74,6 +74,35 @@
   border-radius: 14px;
 }
 
+/* ── Logos ────────────────────────────────────────────────────
+   Klein und in gleicher Hoehe nebeneinander. Breite folgt dem Logo:
+   ein Querformat wird breiter, ein Quadrat bleibt schmal. */
+.section-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.section-logo {
+  display: block;
+  height: 96px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .section-logos {
+    gap: 16px;
+  }
+
+  .section-logo {
+    height: 64px;
+  }
+}
+
 /* ── Tabelle ──────────────────────────────────────────────────
    Waagrecht scrollbar statt gequetscht: eine Tabelle mit sechs Spalten
    wird auf dem Telefon sonst unlesbar, und der Textsatz daneben soll

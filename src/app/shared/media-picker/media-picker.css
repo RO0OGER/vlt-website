@@ -94,9 +94,18 @@
 
 .upload {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   flex: 1 1 320px;
   min-width: 0;
+}
+
+/* Empfehlung unter Bildtext und Knopf, auf eigener Zeile. */
+.upload-hint {
+  flex-basis: 100%;
+  margin: -2px 0 0;
+  font-size: 12px;
+  color: var(--vlt-muted);
 }
 
 .alt-input {

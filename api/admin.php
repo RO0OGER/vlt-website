@@ -49,7 +49,8 @@ declare(strict_types=1);
  *   'location'  post_sections.data: Breite, Laenge und Zoom als JSON
  *
  * Kommt eine Art dazu, ist hier, in den ENUM-Spalten post_sections.kind
- * (Migrationen 003, 005 und 006) und event_sections.kind (Migration 008)
+ * (Migrationen 003, 005, 006 und 009) und event_sections.kind (Migrationen 008
+ * und 009)
  * und in src/app/shared/blocks.ts etwas zu tun.
  */
 const BLOCK_KINDS = [
@@ -58,6 +59,8 @@ const BLOCK_KINDS = [
     'quote'    => ['images' => 0, 'payload' => 'none'],
     'image'    => ['images' => 1, 'payload' => 'none'],
     'gallery'  => ['images' => 2, 'payload' => 'none'],
+    // Wie das Bildpaar, aber klein dargestellt – fuer Logos (Migration 009).
+    'logos'    => ['images' => 2, 'payload' => 'none'],
     'table'    => ['images' => 0, 'payload' => 'table'],
     'document' => ['images' => 0, 'payload' => 'documents'],
     'link'     => ['images' => 0, 'payload' => 'url'],

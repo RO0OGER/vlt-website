@@ -33,7 +33,13 @@ export class Beitraege {
      */
     this.api.posts({ perPage: 100 }).subscribe({
       next: (res) => {
-        this.posts.set(res.items.map(toPostCard));
+        // Die API liefert schon nach Datum absteigend. Hier wird trotzdem
+        // sortiert, damit die Reihenfolge nicht an einer Antwort haengt:
+        // neuster Beitrag zuerst, bei gleichem Datum der zuletzt angelegte
+        // (stabile Sortierung behaelt die Reihenfolge der API).
+        const cards = res.items.map(toPostCard);
+        cards.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+        this.posts.set(cards);
         this.loading.set(false);
       },
       error: () => {

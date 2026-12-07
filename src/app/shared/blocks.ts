@@ -25,6 +25,7 @@ export type BlockKind =
   | 'quote'
   | 'image'
   | 'gallery'
+  | 'logos'
   | 'table'
   | 'document'
   | 'link'
@@ -95,6 +96,15 @@ export const BLOCK_TYPES: readonly BlockType[] = [
     images: 2,
     payload: 'none',
     placeholder: 'Bildlegende (optional) …',
+    multiline: false,
+  },
+  {
+    kind: 'logos',
+    label: 'Logos',
+    hint: 'Ein oder zwei Logos, klein nebeneinander.',
+    images: 2,
+    payload: 'none',
+    placeholder: 'Beschriftung (optional) …',
     multiline: false,
   },
   {
@@ -333,9 +343,54 @@ export function createDocument(file: AdminMedia): EditorDocument {
   };
 }
 
+/**
+ * Teilt Bausteine auf, die mehr Bilder tragen, als ihre Art Plaetze hat.
+ *
+ * Das betrifft die Beitraege aus der WordPress-Migration: dort steht oft ein
+ * Text-Baustein mit einem oder zwei Bildern darunter. Der Editor kennt fuer
+ * Text keinen Bildplatz – ohne diese Aufteilung fielen die Bilder beim
+ * Oeffnen weg, und mit dem naechsten Speichern waeren sie aus dem Beitrag
+ * verschwunden, ohne dass es jemand bemerkt.
+ *
+ * Auf der Seite stehen die Bilder eines Abschnitts ohnehin unter dem Text
+ * (post-sections.html). Text gefolgt von einem Bild- oder Bildpaar-Baustein
+ * sieht deshalb genauso aus wie vorher.
+ */
+function splitOverfullBlocks(blocks: AdminBlock[]): AdminBlock[] {
+  return blocks.flatMap((block) => {
+    const type = blockType(block.kind);
+    const images = block.images.filter((image) => image !== null);
+    if (type.payload !== 'none' || images.length <= type.images) {
+      return [block];
+    }
+
+    const result: AdminBlock[] = [];
+    // Der Baustein selbst behaelt, was er tragen kann. Ein Text-Baustein
+    // ganz ohne Text faellt weg – er waere leer, und leere Bausteine
+    // weist die API ab.
+    const own = images.slice(0, type.images);
+    if (block.text.trim() !== '' || own.length > 0) {
+      result.push({ ...block, images: own });
+    }
+    // Der Rest kommt paarweise in Bildpaare, ein einzelnes in einen Bild-Baustein.
+    const rest = images.slice(type.images);
+    for (let i = 0; i < rest.length; i += 2) {
+      const pair = rest.slice(i, i + 2);
+      result.push({
+        ...block,
+        kind: pair.length === 2 ? 'gallery' : 'image',
+        text: '',
+        images: pair,
+        documents: [],
+      });
+    }
+    return result;
+  });
+}
+
 /** Wandelt die Bloecke aus der API in die Form des Editors. */
 export function toEditorBlocks(blocks: AdminBlock[]): EditorBlock[] {
-  return blocks.map((block) => {
+  return splitOverfullBlocks(blocks).map((block) => {
     const type = blockType(block.kind);
     return {
       uid: nextUid++,

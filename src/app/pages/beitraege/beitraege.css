@@ -93,22 +93,35 @@ h1 {
   color: var(--vlt-muted);
 }
 
-/* ── Masonry-Galerie ──────────────────────────────────────────── */
+/* ── Beitragsraster ───────────────────────────────────────────── */
 /*
- * CSS-Spalten statt Grid: die Karten sind unterschiedlich hoch, weil die
- * Titelbilder verschiedene Seitenverhaeltnisse haben. Der Lesefluss geht
- * damit spaltenweise – vertretbar, weil jede Karte fuer sich steht.
+ * Grid statt CSS-Spalten: Die Karten laufen zeilenweise von links nach
+ * rechts, in derselben Reihenfolge wie im HTML (neuster Beitrag zuerst).
+ * Mit column-count liefen sie vorher von oben nach unten und erst dann in
+ * die naechste Spalte – der neuste Beitrag oben links, der zweitneuste aber
+ * irgendwo unten in derselben Spalte.
+ *
+ * Damit die Zeilen buendig bleiben, haben alle Titelbilder dasselbe Format
+ * (.card-img) und jede Karte fuellt die Hoehe ihrer Zeile.
  */
-.masonry {
-  margin-top: 32px;
-  column-count: 3;
-  column-gap: 24px;
+.post-grid {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.post-grid-item {
+  display: flex;
+  min-width: 0;
 }
 
 .card {
-  display: block;
-  break-inside: avoid;
-  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   text-decoration: none;
   color: var(--vlt-text);
   background: #fff;
@@ -132,6 +145,7 @@ h1 {
 .card-img {
   display: block;
   width: 100%;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
@@ -154,6 +168,7 @@ h1 {
 }
 
 .card-body {
+  flex: 1;
   padding: 20px 20px 22px;
   display: flex;
   flex-direction: column;
@@ -175,6 +190,10 @@ h1 {
   letter-spacing: -0.015em;
   font-weight: 600;
   text-wrap: pretty;
+  /* Lange Komposita ("Mitgliederversammlung") trennen statt abschneiden –
+     in den schmalen Karten auf dem Handy passen sie sonst nicht. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .card-excerpt {
@@ -188,7 +207,8 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 4px;
+  /* Schiebt "Mehr erfahren" bei kurzen Texten an den Kartenboden. */
+  margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--vlt-rule);
 }
@@ -212,8 +232,8 @@ h1 {
 
 /* ── Tablet ───────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .masonry {
-    column-count: 2;
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -263,13 +283,12 @@ h1 {
     font-size: 11px;
   }
 
-  .masonry {
+  .post-grid {
     margin-top: 18px;
-    column-gap: 14px;
+    gap: 14px;
   }
 
   .card {
-    margin-bottom: 14px;
     border-radius: 12px;
   }
 

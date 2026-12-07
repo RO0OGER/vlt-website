@@ -1,2 +1,6 @@
-<h1>Seite nicht gefunden</h1>
-<p><a routerLink="/">Zurück zur Startseite</a></p>
+@if (checking()) {
+  <p aria-live="polite">Seite wird gesucht …</p>
+} @else {
+  <h1>Seite nicht gefunden</h1>
+  <p><a routerLink="/">Zurück zur Startseite</a></p>
+}

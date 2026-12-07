@@ -46,7 +46,13 @@
           [disabled]="uploading()"
           maxlength="255"
         />
-        <button type="button" class="btn-upload" (click)="pickFile()" [disabled]="uploading()">
+        <button
+          type="button"
+          class="btn-upload"
+          (click)="pickFile()"
+          [disabled]="uploading()"
+          aria-describedby="picker-upload-hint"
+        >
           {{ uploading() ? words().uploading : words().upload }}
         </button>
         <!-- Das echte Dateifeld bleibt verborgen: der Knopf daneben sieht
@@ -58,6 +64,7 @@
           [attr.accept]="words().accept"
           (change)="onFile($event)"
         />
+        <p class="upload-hint" id="picker-upload-hint">{{ words().hint }}</p>
       </div>
     </div>
 

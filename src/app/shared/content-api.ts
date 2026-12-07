@@ -51,6 +51,7 @@ export type ApiSectionKind =
   | 'quote'
   | 'image'
   | 'gallery'
+  | 'logos'
   | 'table'
   | 'document'
   | 'link'

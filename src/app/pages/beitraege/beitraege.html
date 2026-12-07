@@ -53,38 +53,37 @@
         Die Beiträge konnten nicht geladen werden. Bitte laden Sie die Seite neu.
       </p>
     } @else if (filtered().length) {
-      <div class="masonry">
+      <ul class="post-grid" role="list">
         @for (p of filtered(); track p.slug) {
-          <a [routerLink]="['/beitraege', p.slug]" class="card">
-            <!--
-              Solange kein Bild gepflegt ist, haelt die Platzhalterflaeche
-              das Seitenverhaeltnis des spaeteren Bildes frei.
-            -->
-            @if (p.cover.src) {
-              <img
-                class="card-img"
-                [src]="p.cover.src"
-                [alt]="p.cover.alt"
-                [style.aspect-ratio]="1 / p.cover.ratio"
-                loading="lazy"
-              />
-            } @else {
-              <div class="card-img card-img-empty" [style.aspect-ratio]="1 / p.cover.ratio">
-                <span class="card-img-note">[ titelbild ]</span>
-              </div>
-            }
+          <li class="post-grid-item">
+            <a [routerLink]="['/beitraege', p.slug]" class="card">
+              <!--
+                Alle Titelbilder im selben Format (siehe .card-img), damit die
+                Karten einer Zeile buendig stehen. Ohne Bild haelt eine
+                Platzhalterflaeche dasselbe Format frei.
+              -->
+              @if (p.cover.src) {
+                <img class="card-img" [src]="p.cover.src" [alt]="p.cover.alt" loading="lazy" />
+              } @else {
+                <div class="card-img card-img-empty">
+                  <span class="card-img-note">[ titelbild ]</span>
+                </div>
+              }
 
-            <div class="card-body">
-              <div class="card-meta">{{ p.cat }} · {{ p.dateLabel }}</div>
-              <h2 class="card-title">{{ p.title }}</h2>
-              <p class="card-excerpt">{{ p.excerpt }}</p>
-              <div class="card-foot">
-                <span class="card-more">Mehr erfahren <span aria-hidden="true">»</span></span>
+              <div class="card-body">
+                <div class="card-meta">
+                  {{ p.cat }} · <time [attr.datetime]="p.date">{{ p.dateLabel }}</time>
+                </div>
+                <h2 class="card-title">{{ p.title }}</h2>
+                <p class="card-excerpt">{{ p.excerpt }}</p>
+                <div class="card-foot">
+                  <span class="card-more">Mehr erfahren <span aria-hidden="true">»</span></span>
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+          </li>
         }
-      </div>
+      </ul>
     } @else {
       <p class="empty">
         Keine Beiträge gefunden@if (query().trim()) { für „{{ query().trim() }}“ }.

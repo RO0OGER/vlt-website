@@ -27,6 +27,20 @@
             <p class="section-caption">{{ s.text }}</p>
           }
         }
+        @case ('logos') {
+          <!-- Logos klein und in gleicher Hoehe, nicht ueber die ganze
+               Breite wie Fotos im Bildpaar. -->
+          <div class="section-logos">
+            @for (img of images(s); track $index) {
+              @if (img.src) {
+                <img class="section-logo" [src]="img.src" [alt]="img.alt" loading="lazy" />
+              }
+            }
+          </div>
+          @if (s.text) {
+            <p class="section-caption">{{ s.text }}</p>
+          }
+        }
         @case ('table') {
           @if (s.table; as t) {
             <!-- Waagrecht scrollbar: eine breite Tabelle soll den
