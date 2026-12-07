@@ -83,6 +83,8 @@
           </button>
         </div>
 
+        <p class="images-hint">{{ imageHint }}</p>
+
         <p class="images-hint">
           Die Reihenfolge bestimmt, wie die Lightbox blättert. Ziehen Sie eine Kachel
           an ihren Platz oder verschieben Sie sie mit den Pfeilen.
@@ -198,6 +200,10 @@
           </div>
           @if (!cover() && images().length) {
             <p class="field-hint">Ohne eigene Wahl steht das erste Bild auf der Karte.</p>
+          }
+          <p class="field-hint">{{ imageHint }}</p>
+          @if (sizeWarning(effectiveCover()); as warning) {
+            <p class="field-hint size-warning" role="status">{{ warning }}</p>
           }
         </div>
 

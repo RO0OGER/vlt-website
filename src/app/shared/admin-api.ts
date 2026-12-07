@@ -480,6 +480,33 @@ export function uploadErrorText(error: unknown): string {
   }
 }
 
+/**
+ * Empfehlung fuer Bilder: steht bei jedem Bildfeld im CMS und in der
+ * Medienauswahl. Eine Empfehlung, keine Grenze – die harte Grenze ist
+ * UPLOAD_IMAGE_MAX_BYTES.
+ */
+export const IMAGE_MIN_WIDTH = 1200;
+export const IMAGE_RECOMMENDED_MAX_BYTES = 4 * 1024 * 1024;
+export const IMAGE_UPLOAD_HINT = 'Bilder: JPG oder PNG, mindestens 1200 px breit, maximal 4 MB.';
+
+/**
+ * Warnung zu einem gewaehlten Bild, wenn es die Empfehlung verfehlt: zu
+ * schmal (wirkt auf grossen Bildschirmen unscharf) oder zu gross (laedt
+ * langsam). Leer, wenn alles passt oder die Masse unbekannt sind.
+ */
+export function imageSizeWarning(image: AdminMedia | null): string {
+  if (!image) return '';
+  const notes: string[] = [];
+  if (image.width !== null && image.width < IMAGE_MIN_WIDTH) {
+    notes.push(`nur ${image.width} px breit (empfohlen: mindestens ${IMAGE_MIN_WIDTH} px) – es kann unscharf wirken`);
+  }
+  if (image.bytes !== null && image.bytes > IMAGE_RECOMMENDED_MAX_BYTES) {
+    const mb = (image.bytes / 1024 / 1024).toFixed(1).replace('.', ',');
+    notes.push(`${mb} MB gross (empfohlen: höchstens 4 MB) – es lädt langsam`);
+  }
+  return notes.length ? `Hinweis: Dieses Bild ist ${notes.join(' und ')}.` : '';
+}
+
 /** Bildtypen, die die API annimmt (UPLOAD_TYPES in admin.php). */
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];

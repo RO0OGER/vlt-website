@@ -559,3 +559,9 @@ select:focus {
     width: calc(50% - 12px);
   }
 }
+
+/* Bild verfehlt die Empfehlung (zu schmal oder zu gross). Nur ein Hinweis,
+   gespeichert werden kann trotzdem. */
+.size-warning {
+  color: #8a5a00;
+}

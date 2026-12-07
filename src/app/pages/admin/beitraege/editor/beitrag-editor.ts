@@ -11,7 +11,9 @@ import {
   MediaKind,
   PostPayload,
   PostType,
+  IMAGE_UPLOAD_HINT,
   apiErrorText,
+  imageSizeWarning,
 } from '../../../../shared/admin-api';
 import {
   BLOCK_MAX_DOCUMENTS,
@@ -164,6 +166,11 @@ export class BeitragEditor {
   readonly blocks = signal<EditorBlock[]>([]);
   readonly categories = signal<AdminCategory[]>([]);
   readonly cover = signal<AdminMedia | null>(null);
+
+  /** Empfehlung bei jedem Bildfeld (siehe admin-api.ts). */
+  readonly imageHint = IMAGE_UPLOAD_HINT;
+  /** Warnung, wenn ein gewaehltes Bild die Empfehlung verfehlt. */
+  readonly sizeWarning = imageSizeWarning;
 
   readonly loading = signal(true);
   readonly saving = signal(false);

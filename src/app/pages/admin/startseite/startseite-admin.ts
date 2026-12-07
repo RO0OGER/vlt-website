@@ -1,6 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
-import { AdminApi, AdminMedia, apiErrorText } from '../../../shared/admin-api';
+import {
+  AdminApi,
+  AdminMedia,
+  IMAGE_UPLOAD_HINT,
+  apiErrorText,
+  imageSizeWarning,
+} from '../../../shared/admin-api';
 import { MediaPicker } from '../../../shared/media-picker/media-picker';
 
 /**
@@ -22,6 +28,11 @@ export class StartseiteAdmin {
   private readonly api = inject(AdminApi);
 
   readonly hero = signal<AdminMedia | null>(null);
+
+  /** Empfehlung bei jedem Bildfeld (siehe admin-api.ts). */
+  readonly imageHint = IMAGE_UPLOAD_HINT;
+  /** Warnung, wenn ein gewaehltes Bild die Empfehlung verfehlt. */
+  readonly sizeWarning = imageSizeWarning;
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly error = signal('');

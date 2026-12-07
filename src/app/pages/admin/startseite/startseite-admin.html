@@ -58,8 +58,13 @@
         </p>
       }
 
+      @if (sizeWarning(hero()); as warning) {
+        <p class="size-warning" role="status">{{ warning }}</p>
+      }
+
       <ul class="tips">
-        <li>Am besten ein Hochformat (etwa 4 : 5), mindestens 1000 Pixel breit.</li>
+        <li>{{ imageHint }}</li>
+        <li>Am besten ein Hochformat (etwa 4 : 5).</li>
         <li>Querformate gehen auch – sie werden von der Mitte aus zugeschnitten.</li>
         <li>Die Änderung gilt sofort; die Website zeigt sie spätestens nach einer Minute.</li>
       </ul>

@@ -395,6 +395,12 @@
                     </div>
                   }
                 </div>
+                <p class="block-hint">{{ imageHint }}</p>
+                @for (image of block.images; track $index) {
+                  @if (sizeWarning(image); as warning) {
+                    <p class="block-hint size-warning" role="status">{{ warning }}</p>
+                  }
+                }
               }
 
               <!-- Das Textfeld hat jede Art: Fliesstext, Zwischentitel,
@@ -738,6 +744,10 @@
               </button>
             }
           </div>
+          <p class="field-hint">{{ imageHint }}</p>
+          @if (sizeWarning(cover()); as warning) {
+            <p class="field-hint size-warning" role="status">{{ warning }}</p>
+          }
         </div>
 
         @if (!isEvent) {

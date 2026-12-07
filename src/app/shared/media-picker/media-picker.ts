@@ -15,6 +15,7 @@ import { FormsModule } from '@angular/forms';
 import {
   AdminApi,
   AdminMedia,
+  IMAGE_UPLOAD_HINT,
   MediaKind,
   apiErrorText,
   checkUploadFile,
@@ -44,7 +45,7 @@ const WORDING: Record<MediaKind, {
     describe: 'Bildtext (für Screenreader)',
     upload: 'Bild hochladen',
     uploading: 'Wird hochgeladen …',
-    hint: 'JPG oder PNG, mindestens 1200 px breit, maximal 4 MB.',
+    hint: IMAGE_UPLOAD_HINT,
     accept: 'image/jpeg,image/png,image/webp,image/gif',
     empty: 'Es sind noch keine Bilder vorhanden. Laden Sie oben das erste hoch.',
     nothingFound: 'Kein Bild passt zu dieser Suche.',

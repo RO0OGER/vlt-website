@@ -1130,3 +1130,9 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Bild verfehlt die Empfehlung (zu schmal oder zu gross). Nur ein Hinweis,
+   gespeichert werden kann trotzdem. */
+.size-warning {
+  color: #8a5a00;
+}
