@@ -19,6 +19,9 @@
   font-size: 18px;
   line-height: 1.75;
   text-wrap: pretty;
+  /* Zeilenumbrueche aus dem Textfeld (und Listen aus der Migration,
+     "• …" je Zeile) bleiben stehen; mehrere Leerzeichen nicht. */
+  white-space: pre-line;
 }
 
 /* Link mitten im Satz: erkennbar, ohne den Lesefluss zu stoeren. */
