@@ -86,6 +86,17 @@ h1 {
   outline-offset: 2px;
 }
 
+.archive {
+  align-items: center;
+}
+
+.archive-label {
+  font-family: var(--vlt-mono);
+  font-size: 12px;
+  color: var(--vlt-muted);
+  margin-right: 4px;
+}
+
 .count {
   margin: 20px 0 0;
   font-family: var(--vlt-mono);

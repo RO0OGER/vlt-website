@@ -96,12 +96,6 @@ export const routes: Routes = [
     title: 'QV-Prüfungen – Verband',
   },
   {
-    path: 'lehrplan-21',
-    loadComponent: () =>
-      import('./pages/lehrplan-21/lehrplan-21').then((m) => m.Lehrplan21),
-    title: 'Lehrplan 21 – Verband',
-  },
-  {
     path: 'corporate-wording',
     loadComponent: () =>
       import('./pages/corporate-wording/corporate-wording').then((m) => m.CorporateWording),
@@ -130,6 +124,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/teilnehmerkosten/teilnehmerkosten').then((m) => m.Teilnehmerkosten),
     title: 'Teilnehmerkosten – Verband',
+  },
+  {
+    path: 'impressum',
+    loadComponent: () =>
+      import('./pages/impressum/impressum').then((m) => m.Impressum),
+    title: 'Impressum – Verband',
   },
   // ── Admin-Bereich ──────────────────────────────────────────
   {

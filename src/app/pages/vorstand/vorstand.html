@@ -20,14 +20,18 @@
               <p class="member-role">{{ m.role }}</p>
             }
 
-            <p class="member-fn">{{ m.ikaFunction }}</p>
+            <p class="member-fn">{{ m.schoolFunction }}</p>
             <p class="member-school">
-              <a
-                class="link"
-                [href]="m.school.url"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ m.school.name }}</a>
+              @if (m.school.url) {
+                <a
+                  class="link"
+                  [href]="m.school.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ m.school.name }}</a>
+              } @else {
+                {{ m.school.name }}
+              }
             </p>
 
             <p class="member-mail">

@@ -5,10 +5,10 @@ interface BoardMember {
   name: string;
   /** Rolle im Verband, z. B. "Co-Präsidium". Leer, wenn keine gepflegt ist. */
   role?: string;
-  /** Funktion in der IKA, z. B. "IKA-Fachvorstand". */
-  ikaFunction: string;
-  /** Schule mit Name und Adresse der Website. */
-  school: { name: string; url: string };
+  /** Funktion an der Schule, z. B. "Fachvorstand HKBE". */
+  schoolFunction: string;
+  /** Schule mit Name und, falls vorhanden, Adresse der Website. */
+  school: { name: string; url?: string };
   email: string;
   /** Portraitbild im public-Ordner. Fehlt es, zeigt die Karte die Initialen. */
   photo?: string;
@@ -32,7 +32,7 @@ export class Vorstand {
     {
       name: 'Yvonne Widmer',
       role: 'Co-Präsidium, Kasse',
-      ikaFunction: 'IKA-Fachschaftsleiterin',
+      schoolFunction: 'Fachschaftsleiterin HKBE',
       school: { name: 'BWD Bern', url: 'https://bwdbern.ch/' },
       email: 'kasse@verband-ika.ch',
       photo: '/vorstand/yvonne-widmer.webp',
@@ -40,7 +40,7 @@ export class Vorstand {
     {
       name: 'Valentin Hasler',
       role: 'Co-Präsidium',
-      ikaFunction: 'IKA-Fachvorstand',
+      schoolFunction: 'Fachvorstand HKBE',
       school: { name: 'Bildungszentrum Wirtschaft Weinfelden', url: 'https://www.bzww.ch/' },
       email: 'webmaster@verband-ika.ch',
       photo: '/vorstand/valentin-hasler.webp',
@@ -48,17 +48,25 @@ export class Vorstand {
     {
       name: 'Carola Haueter',
       role: 'Newsletter, Website',
-      ikaFunction: 'IKA-Lehrerin',
+      schoolFunction: 'Lehrerin HKBE',
       school: { name: 'Handelsschule KV Aarau', url: 'https://www.hkvaarau.ch/' },
       email: 'carola.haueter@businessinstitute.ch',
       photo: '/vorstand/carola-haueter.webp',
     },
     {
       name: 'Cornelia Knöpfel',
-      ikaFunction: 'VLT-Lehrperson',
+      schoolFunction: 'VLT-Lehrperson',
       school: { name: 'Berufsbildungszentrum Herisau', url: 'https://www.berufsschule.ch/' },
       email: 'cornelia.knoepfel@berufsschule.ch',
       photo: '/vorstand/Cornelia-Knöpfel.jpeg',
+    },
+    {
+      name: 'Anita Schuler',
+      role: 'Webseite, Redaktionelles',
+      schoolFunction: 'HKBE-Lehrperson, Leiterin CoP KV',
+      school: { name: 'DLH Sek II Zürich' },
+      email: 'anita.schuler@dlh.zh.ch',
+      photo: '/vorstand/anita-schuler.webp',
     },
   ];
 

@@ -33,7 +33,6 @@ export const NAV: NavItem[] = [
       { t: 'SAB', d: 'Schweizerische Arbeitsgemeinschaft', link: '/sab' },
       { t: 'BiVo 2023', d: 'Bildungsverordnung Kaufleute', link: '/bivo-2023' },
       { t: 'QV-Prüfungen', d: 'Qualifikationsverfahren', link: '/qv-pruefungen' },
-      { t: 'Lehrplan 21', d: 'Begleitung der Umsetzung', link: '/lehrplan-21' },
       { t: 'Corporate Wording', d: 'Sprachliche Standards', link: '/corporate-wording' },
     ],
   },

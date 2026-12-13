@@ -7,6 +7,19 @@ import { PostCard, toPostCard } from '../../shared/post-view';
 /** Beschriftung des Knopfes, der alle Kategorien zeigt. */
 const ALL_CATEGORIES = 'Alle';
 
+/**
+ * So viele Monate zurueck stehen Beitraege direkt in der Uebersicht. Was
+ * aelter ist, liegt im Jahresarchiv. Wunsch des Vorstands: 12 bis 24 Monate.
+ */
+const RECENT_MONTHS = 24;
+
+/** ISO-Datum (JJJJ-MM-TT) des aeltesten Tages, der noch als aktuell gilt. */
+function recentCutoff(now = new Date()): string {
+  const d = new Date(now.getFullYear(), now.getMonth() - RECENT_MONTHS, now.getDate());
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 @Component({
   selector: 'app-beitraege',
   imports: [RouterLink],
@@ -24,6 +37,10 @@ export class Beitraege {
 
   readonly query = signal('');
   readonly category = signal(ALL_CATEGORIES);
+  /** Gewaehltes Archivjahr, oder null fuer die aktuellen Beitraege. */
+  readonly year = signal<number | null>(null);
+
+  private readonly cutoff = recentCutoff();
 
   constructor() {
     /*
@@ -62,11 +79,33 @@ export class Beitraege {
     ...[...new Set(this.posts().flatMap((p) => p.cats))].sort((a, b) => a.localeCompare(b, 'de')),
   ]);
 
+  /**
+   * Jahre, die ins Archiv gehoeren: jedes Jahr mit mindestens einem Beitrag,
+   * der aelter ist als der aktuelle Zeitraum. Ein Jahr, das teils noch aktuell
+   * ist, zeigt im Archiv trotzdem alle seine Beitraege.
+   */
+  readonly archiveYears = computed(() =>
+    [
+      ...new Set(
+        this.posts()
+          .filter((p) => p.date.slice(0, 10) < this.cutoff)
+          .map((p) => Number(p.date.slice(0, 4))),
+      ),
+    ].sort((a, b) => b - a),
+  );
+
   readonly filtered = computed<PostCard[]>(() => {
     const q = this.query().trim().toLowerCase();
     const cat = this.category();
+    const year = this.year();
     return this.posts().filter(
       (p) =>
+        // Die Suche laeuft ueber alle Beitraege, auch das Archiv: wer
+        // etwas sucht, soll es finden, ohne vorher das Jahr zu kennen.
+        (q !== ''
+          || (year === null
+            ? p.date.slice(0, 10) >= this.cutoff
+            : p.date.startsWith(String(year)))) &&
         // Ein Beitrag zaehlt zu jeder seiner Kategorien, nicht nur zur
         // Hauptkategorie.
         (cat === ALL_CATEGORIES || p.cats.includes(cat)) &&
@@ -84,5 +123,10 @@ export class Beitraege {
 
   onSearch(value: string): void {
     this.query.set(value);
+  }
+
+  /** Ein Archivjahr waehlen, oder mit null zurueck zu den aktuellen Beitraegen. */
+  showYear(year: number | null): void {
+    this.year.set(year);
   }
 }

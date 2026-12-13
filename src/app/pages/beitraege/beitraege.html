@@ -44,6 +44,33 @@
       }
     </div>
 
+    <!-- Aeltere Beitraege liegen im Jahresarchiv. Die Suche umfasst alle. -->
+    @if (archiveYears().length) {
+      <div class="cats archive" role="group" aria-label="Zeitraum wählen">
+        <span class="archive-label">Archiv:</span>
+        <button
+          type="button"
+          class="cat"
+          [class.is-active]="year() === null"
+          [attr.aria-pressed]="year() === null"
+          (click)="showYear(null)"
+        >
+          Aktuell
+        </button>
+        @for (y of archiveYears(); track y) {
+          <button
+            type="button"
+            class="cat"
+            [class.is-active]="year() === y"
+            [attr.aria-pressed]="year() === y"
+            (click)="showYear(y)"
+          >
+            {{ y }}
+          </button>
+        }
+      </div>
+    }
+
     <p class="count" aria-live="polite">
       @if (loading()) { Beiträge werden geladen… } @else { {{ countLabel() }} }
     </p>
