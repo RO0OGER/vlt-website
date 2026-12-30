@@ -30,7 +30,7 @@ export const NAV: NavItem[] = [
     children: [
       { t: 'Kooperation mit ECDL', d: 'Digitale Kompetenznachweise', link: '/ecdl-kooperation' },
       { t: 'Kooperation mit Verlagen', d: 'Lehrmittel und Fachliteratur', link: '/verlag-kooperation' },
-      { t: 'SAB', d: 'Schweizerische Arbeitsgemeinschaft', link: '/sab' },
+      { t: 'KV-Bildungsnetzwerk', d: 'Organisationen und wichtige Links', link: '/kv-bildungsnetzwerk' },
       { t: 'BiVo 2023', d: 'Bildungsverordnung Kaufleute', link: '/bivo-2023' },
       { t: 'QV-Prüfungen', d: 'Qualifikationsverfahren', link: '/qv-pruefungen' },
       { t: 'Corporate Wording', d: 'Sprachliche Standards', link: '/corporate-wording' },

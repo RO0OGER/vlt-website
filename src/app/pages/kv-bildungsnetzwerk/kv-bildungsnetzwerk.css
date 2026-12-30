@@ -1,0 +1,156 @@
+:host {
+  display: block;
+}
+
+/* ── Main Section ─────────────────────────────────────────────────── */
+.kvb-section {
+  background: #fff;
+  color: var(--vlt-text);
+}
+
+.kvb-section .vlt-container {
+  padding-top: 88px;
+  padding-bottom: 88px;
+  max-width: 900px;
+}
+
+/* ── Seitentitel ──────────────────────────────────────────────────── */
+h1 {
+  margin: 0 0 40px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+/* ── Fliesstext ───────────────────────────────────────────────────── */
+p {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--vlt-text);
+}
+
+.intro {
+  margin-bottom: 56px;
+}
+
+/* ── Organisationen ───────────────────────────────────────────────── */
+.org {
+  margin-bottom: 56px;
+}
+
+.org:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.links-label {
+  margin: 24px 0 8px;
+  font-weight: 600;
+}
+
+/* ── Links ────────────────────────────────────────────────────────── */
+.text-link {
+  color: var(--vlt-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s;
+  border-bottom: 1px solid var(--vlt-primary);
+  padding-bottom: 2px;
+  /* Die BIKAS-Links stehen als volle Adresse da und sind auf dem Handy
+     breiter als der Bildschirm – ohne Umbruch schiebt das die Seite seitlich. */
+  overflow-wrap: anywhere;
+}
+
+.text-link:hover {
+  color: var(--vlt-primary-hover);
+  border-bottom-color: var(--vlt-primary-hover);
+}
+
+.links-list {
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: none;
+}
+
+.links-list li {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.links-list li:last-child {
+  margin-bottom: 0;
+}
+
+.links-list li::before {
+  content: '•';
+  color: var(--vlt-primary);
+  font-weight: 600;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .kvb-section .vlt-container {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .intro,
+  .org {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .kvb-section .vlt-container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .links-list li {
+    font-size: 15px;
+  }
+
+  .intro,
+  .org {
+    margin-bottom: 40px;
+  }
+}

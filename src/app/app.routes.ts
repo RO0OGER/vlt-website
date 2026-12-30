@@ -76,11 +76,13 @@ export const routes: Routes = [
     title: 'Kooperation mit Verlagen – Verband',
   },
   {
-    path: 'sab',
+    path: 'kv-bildungsnetzwerk',
     loadComponent: () =>
-      import('./pages/sab/sab').then((m) => m.Sab),
-    title: 'SAB – Verband',
+      import('./pages/kv-bildungsnetzwerk/kv-bildungsnetzwerk').then((m) => m.KvBildungsnetzwerk),
+    title: 'KV-Bildungsnetzwerk – Verband',
   },
+  // Die Seite hiess frueher «SAB»; Lesezeichen und Links sollen weiter ankommen.
+  { path: 'sab', redirectTo: 'kv-bildungsnetzwerk', pathMatch: 'full' },
   {
     path: 'bivo-2023',
     loadComponent: () =>
