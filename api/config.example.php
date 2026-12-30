@@ -80,6 +80,34 @@ return [
     // aussperren, und dann hilft nur noch phpMyAdmin.
     'super_admin' => 'info@verband-ika.ch',
 
+    // ── E-Mail (api/mail.php) ──────────────────────────────────
+    // Absender aller Mails der Website. Muss zur eigenen Domain gehoeren,
+    // sonst landen die Mails im Spam. Eine Adresse ohne Postfach genuegt;
+    // Antworten darauf gehen verloren.
+    'mail_from'      => 'noreply@verband-technologie.ch',
+    // Name, der beim Empfaenger als Absender erscheint.
+    'mail_from_name' => 'Verband Lehrende Technologie',
+
+    // Adresse der Website ohne Schraegstrich am Ende. Daraus entsteht der
+    // Bestaetigungslink in der Mail. Fest eingetragen statt aus der Anfrage
+    // gelesen: den Host-Header kann jeder Aufrufer frei waehlen, und dann
+    // zeigte der Link in der Mail auf seine Seite.
+    'site_url' => 'https://verband-technologie.ch',
+
+    // ── Newsletter-Anmeldung ───────────────────────────────────
+    // Wer bei jeder bestaetigten Anmeldung einen kurzen Hinweis bekommt.
+    // Leer lassen: kein Hinweis, die Anmeldungen stehen nur im CMS.
+    'newsletter_notify' => '',
+
+    // Geheimes Salz fuer ip_hash. Damit laesst sich die Sperre gegen
+    // Massenanmeldungen pruefen, ohne IP-Adressen zu speichern: ohne das Salz
+    // rechnet niemand aus dem Hash die IP zurueck (es gibt nur rund vier
+    // Milliarden IPv4-Adressen, ohne Salz waere das eine Fingeruebung).
+    // Einmal wuerfeln und nie ins Repository, z. B. mit
+    //   php -r "echo bin2hex(random_bytes(32));"
+    // oder einem Passwortmanager (mindestens 32 Zeichen).
+    'ip_salt' => 'HIER_EIN_LANGES_ZUFAELLIGES_GEHEIMNIS',
+
     // true schaltet ausfuehrliche Fehlermeldungen ein – nur lokal nutzen,
     // auf dem Server immer false lassen.
     'debug' => false,
