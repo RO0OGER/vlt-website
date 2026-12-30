@@ -411,8 +411,8 @@
   border: 1px solid var(--vlt-rule);
   border-radius: 16px;
   display: grid;
-  /* Eine Spalte je Verlag: die fuenf Logos stehen in einer Reihe. */
-  grid-template-columns: repeat(5, 1fr);
+  /* Eine Spalte je Partner: die sechs Logos stehen in einer Reihe. */
+  grid-template-columns: repeat(6, 1fr);
   overflow: hidden;
 }
 
@@ -429,10 +429,10 @@
 }
 
 /* remove outer borders to keep a clean framed grid */
-.sponsor:nth-child(5n) {
+.sponsor:nth-child(6n) {
   border-right: none;
 }
-.sponsor:nth-child(-n + 5) {
+.sponsor:nth-child(-n + 6) {
   border-top: none;
 }
 
@@ -454,13 +454,13 @@
   .sponsor-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-  .sponsor:nth-child(5n) {
+  .sponsor:nth-child(6n) {
     border-right: 1px solid var(--vlt-rule);
   }
   .sponsor:nth-child(3n) {
     border-right: none;
   }
-  .sponsor:nth-child(-n + 5) {
+  .sponsor:nth-child(-n + 6) {
     border-top: 1px solid var(--vlt-rule);
   }
   .sponsor:nth-child(-n + 3) {

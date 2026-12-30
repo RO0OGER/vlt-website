@@ -25,4 +25,7 @@ export const PUBLISHERS: Publisher[] = [
     name: 'ON ICT – Informations- und Kommunikationstechnologie',
     image: '/verlag-kooperation/ON-ICT.webp',
   },
+  // Logo von siz.ch. Dort gibt es nur diese kleine Fassung (173 × 48 px),
+  // als SVG oder groesser ist es nicht zu haben.
+  { name: 'SIZ – Schweizerisches Informatik-Zertifikat', image: '/verlag-kooperation/Logo_SIZ_RGBCH.webp' },
 ];
