@@ -58,6 +58,11 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
+## Deploy auf cyon
+
+Was auf dem Server einzurichten ist (Migrationen, Rechte, `config.php`,
+Testen, Aufschaltung): siehe [docs/deploy.md](docs/deploy.md).
+
 ## Demo auf Vercel
 
 Der Auftritt läuft produktiv auf cyon.ch (Apache + PHP). Die Lese-API liegt
