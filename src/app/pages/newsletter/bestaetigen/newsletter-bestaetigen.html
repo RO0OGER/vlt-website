@@ -1,0 +1,44 @@
+<section class="newsletter-section">
+  <div class="vlt-container">
+    <h1>Newsletter Anmeldung</h1>
+
+    @if (done()) {
+      <div class="newsletter-done" role="status">
+        <h2>Geschafft, du bist dabei!</h2>
+        <p>
+          Deine Anmeldung ist bestätigt. Du bekommst unseren Newsletter ab der
+          nächsten Ausgabe an deine E-Mail-Adresse.
+        </p>
+        <a routerLink="/" class="btn btn-primary btn-lg">Zur Startseite</a>
+      </div>
+    } @else if (code === '') {
+      <!-- Link ohne gültigen Code: abgeschnitten oder von Hand aufgerufen -->
+      <div class="newsletter-error" role="alert">
+        Dieser Link ist unvollständig. Öffne ihn bitte direkt aus der E-Mail
+        oder kopiere ihn ganz in die Adresszeile.
+      </div>
+      <a routerLink="/newsletter" class="btn btn-primary btn-lg">Zur Anmeldung</a>
+    } @else {
+      <h2 class="newsletter-lead">Ein Klick noch:</h2>
+      <p class="newsletter-hint">
+        Bestätige hier, dass du den Newsletter des vlt bekommen möchtest.
+      </p>
+
+      @if (error()) {
+        <!-- Der Knopf bleibt: war es nur eine Störung, klappt der zweite Versuch. -->
+        <div class="newsletter-error" role="alert">
+          {{ error() }} <a routerLink="/newsletter">Zur Anmeldung</a>
+        </div>
+      }
+
+      <button
+        type="button"
+        class="btn btn-primary btn-lg newsletter-submit"
+        [disabled]="loading()"
+        (click)="confirm()"
+      >
+        {{ loading() ? 'Wird bestätigt …' : 'Anmeldung bestätigen' }}
+      </button>
+    }
+  </div>
+</section>

@@ -4,12 +4,12 @@
     <h1>Newsletter Anmeldung</h1>
 
     @if (done()) {
-      <!-- Bestätigung nach dem Absenden -->
+      <!-- Hinweis nach dem Absenden: erst der Link in der Mail macht die Anmeldung gültig -->
       <div class="newsletter-done" role="status">
         <h2>Danke für deine Anmeldung!</h2>
         <p>
-          Wir haben deine Angaben erhalten. Du erhältst unseren Newsletter
-          künftig an die angegebene Adresse.
+          Fast geschafft: Wir haben dir eine E-Mail geschickt. Bitte bestätige
+          deine Anmeldung mit dem Link darin.
         </p>
         <button type="button" class="btn btn-primary btn-lg" (click)="reset()">
           Weitere Person anmelden
@@ -82,6 +82,25 @@
               <small class="field-error">Bitte gib deinen Nachnamen an.</small>
             }
           </div>
+        </div>
+
+        <!--
+          Unsichtbares Feld gegen Programme: Menschen sehen es nicht und
+          lassen es leer. Ausgeblendet per CSS (nicht mit hidden oder
+          display:none, die erkennen Programme), für Screenreader stumm,
+          per Tab nicht erreichbar und ohne automatisches Ausfüllen.
+          Der Name muss HONEYPOT_FIELD in api/formulare.php entsprechen.
+        -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="bemerkung">Bitte leer lassen</label>
+          <input
+            id="bemerkung"
+            type="text"
+            name="bemerkung"
+            [(ngModel)]="bemerkung"
+            tabindex="-1"
+            autocomplete="off"
+          />
         </div>
 
         <button

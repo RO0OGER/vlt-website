@@ -98,6 +98,19 @@ h1 {
   cursor: not-allowed;
 }
 
+/*
+ * Das unsichtbare Feld gegen Programme. Aus dem Bild geschoben statt
+ * display:none – manche Programme lassen versteckte Felder bewusst aus.
+ */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ── Absenden ─────────────────────────────────────────────────────── */
 .newsletter-submit {
   align-self: flex-start;

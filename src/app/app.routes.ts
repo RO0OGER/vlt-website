@@ -229,6 +229,15 @@ export const routes: Routes = [
     title: 'Newsletter-Anmeldung – Verband',
   },
   {
+    // Ziel des Links in der Bestaetigungsmail (api/newsletter.php).
+    path: 'newsletter/bestaetigen',
+    loadComponent: () =>
+      import('./pages/newsletter/bestaetigen/newsletter-bestaetigen').then(
+        (m) => m.NewsletterBestaetigen,
+      ),
+    title: 'Newsletter bestätigen – Verband',
+  },
+  {
     /*
      * Mutation: Austritt oder Wechsel der Mitgliedschaft. Die Seite hiess
      * frueher Austrittserklaerung; die Komponente behaelt ihren Namen, die
