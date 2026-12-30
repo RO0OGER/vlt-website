@@ -64,12 +64,6 @@ export const routes: Routes = [
     title: 'Kontakt – Verband',
   },
   {
-    path: 'ecdl-kooperation',
-    loadComponent: () =>
-      import('./pages/ecdl-kooperation/ecdl-kooperation').then((m) => m.EcdlKooperation),
-    title: 'ECDL-Kooperation – Verband',
-  },
-  {
     path: 'verlag-kooperation',
     loadComponent: () =>
       import('./pages/verlag-kooperation/verlag-kooperation').then((m) => m.VerlangKooperation),
@@ -83,25 +77,15 @@ export const routes: Routes = [
   },
   // Die Seite hiess frueher «SAB»; Lesezeichen und Links sollen weiter ankommen.
   { path: 'sab', redirectTo: 'kv-bildungsnetzwerk', pathMatch: 'full' },
-  {
-    path: 'bivo-2023',
-    loadComponent: () =>
-      import('./pages/bivo-2023/bivo-2023').then((m) => m.Bivo2023),
-    title: 'BiVo 2023 – Verband',
-  },
-  // Alte Adresse, damit Lesezeichen und Links weiter funktionieren
-  { path: 'bivo-2022', redirectTo: 'bivo-2023', pathMatch: 'full' },
-  {
-    path: 'qv-pruefungen',
-    loadComponent: () =>
-      import('./pages/qv-pruefungen/qv-pruefungen').then((m) => m.QvPruefungen),
-    title: 'QV-Prüfungen – Verband',
-  },
+  // Die BiVo-Seiten sind weggefallen; die Links zur Grundbildung stehen
+  // jetzt beim KV-Bildungsnetzwerk. Alte Lesezeichen kommen dort an.
+  { path: 'bivo-2023', redirectTo: 'kv-bildungsnetzwerk', pathMatch: 'full' },
+  { path: 'bivo-2022', redirectTo: 'kv-bildungsnetzwerk', pathMatch: 'full' },
+  // Die Seite ist weggefallen, der Text steht als Beitrag von 2017 im Archiv.
   {
     path: 'corporate-wording',
-    loadComponent: () =>
-      import('./pages/corporate-wording/corporate-wording').then((m) => m.CorporateWording),
-    title: 'Corporate Wording® – Verband',
+    redirectTo: 'beitraege/corporate-wording-findet-einzug-im-ika-lehrerverband',
+    pathMatch: 'full',
   },
   {
     path: 'ausbildung',
@@ -114,12 +98,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/stellen/stellen').then((m) => m.Stellen),
     title: 'Stellen – Verband',
-  },
-  {
-    path: 'links',
-    loadComponent: () =>
-      import('./pages/links/links').then((m) => m.Links),
-    title: 'Links – Verband',
   },
   {
     path: 'teilnehmerkosten',
