@@ -23,9 +23,9 @@ interface BoardMember {
 export class Vorstand {
   /** Dokument der Statuten – Adresse und Meta wie im public-Ordner abgelegt. */
   readonly statutes = {
-    href: '/vorstand/20230318_Statuten_Verband-Lehrende-IKA_v1.pdf',
-    version: '18. März 2023',
-    size: '196,75 kB',
+    href: '/vorstand/20250329_Statuten_Verband-Technologie_v2.pdf',
+    version: '29. März 2025',
+    size: '185,80 kB',
   };
 
   readonly members: BoardMember[] = [
