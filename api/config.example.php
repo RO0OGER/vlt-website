@@ -92,6 +92,11 @@ return [
     // Bestaetigungslink in der Mail. Fest eingetragen statt aus der Anfrage
     // gelesen: den Host-Header kann jeder Aufrufer frei waehlen, und dann
     // zeigte der Link in der Mail auf seine Seite.
+    //
+    // Achtung bis zur Aufschaltung: solange unter verband-technologie.ch
+    // noch WordPress laeuft, hier die Adresse der neuen Seite eintragen.
+    // Sonst fuehrt der Link in der Bestaetigungsmail auf die WordPress-
+    // Fehlerseite. Bei der Aufschaltung wieder auf die Hauptdomain stellen.
     'site_url' => 'https://verband-technologie.ch',
 
     // ── Newsletter-Anmeldung ───────────────────────────────────
