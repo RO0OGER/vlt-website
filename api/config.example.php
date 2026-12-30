@@ -48,6 +48,13 @@
  * stehen auf CASCADE oder SET NULL, die Datenbank wuerde eine benutzte Datei
  * also ohne Murren mitsamt ihren Verweisen entfernen.
  *
+ * Die Newsletter-Anmeldung (Migration 010) schreibt als einziger
+ * oeffentlicher Endpunkt ausserhalb der Anmeldung in die Datenbank: neue
+ * Anmeldungen (INSERT), Bestaetigung und "uebertragen" (UPDATE) und das
+ * Aufraeumen alter Eintraege (DELETE):
+ *
+ *   GRANT SELECT, INSERT, UPDATE, DELETE ON newsletter_signups     TO 'db_user'@'localhost';
+ *
  * Alle uebrigen Tabellen bleiben fuer diesen Zugang schreibgeschuetzt.
  */
 
