@@ -76,7 +76,7 @@ export class Austrittserklaerung {
     this.submitted.set(true);
 
     if (!this.valid) {
-      this.error.set('Bitte füllen Sie alle Pflichtfelder korrekt aus.');
+      this.error.set('Bitte fülle alle Pflichtfelder korrekt aus.');
       return;
     }
 

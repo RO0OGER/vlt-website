@@ -7,12 +7,12 @@
     <div class="austritt-intro">
       <p>Liebes Verbandsmitglied</p>
       <p>
-        Wenn Sie dieses Formular ausfüllen wollen, dann haben Sie unseren
-        Verband eine Zeit lang mit Ihrer Mitgliedschaft unterstützt. Dafür
+        Wenn du dieses Formular ausfüllen willst, dann hast du unseren
+        Verband eine Zeit lang mit deiner Mitgliedschaft unterstützt. Dafür
         vielen herzlichen Dank.
       </p>
       <p>
-        Mit dem korrekten Ausfüllen dieses Formulars helfen Sie uns, unsere
+        Mit dem korrekten Ausfüllen dieses Formulars hilfst du uns, unsere
         Adressdatenbank aktuell zu halten und damit auch Kosten zu sparen.
       </p>
     </div>
@@ -22,11 +22,11 @@
     @if (done()) {
       <!-- Bestätigung nach dem Absenden -->
       <div class="austritt-done" role="status">
-        <h2>Ihre Meldung ist erfasst.</h2>
+        <h2>Deine Meldung ist erfasst.</h2>
         <p>
-          Wir haben Ihre Angaben erhalten und passen Ihre Mitgliedschaft
-          entsprechend an. Besten Dank für die Zeit, die Sie unseren Verband
-          unterstützt haben.
+          Wir haben deine Angaben erhalten und passen deine Mitgliedschaft
+          entsprechend an. Besten Dank für die Zeit, in der du unseren Verband
+          unterstützt hast.
         </p>
       </div>
     } @else {
@@ -57,13 +57,13 @@
             }
           </select>
           @if (submitted() && !anrede) {
-            <small class="field-error">Bitte wählen Sie eine Anrede.</small>
+            <small class="field-error">Bitte wähle eine Anrede.</small>
           }
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="name">Ihr Name <span class="req">*</span></label>
+            <label for="name">Dein Name <span class="req">*</span></label>
             <input
               id="name"
               type="text"
@@ -75,12 +75,12 @@
               [attr.aria-invalid]="submitted() && !name.trim()"
             />
             @if (submitted() && !name.trim()) {
-              <small class="field-error">Bitte geben Sie Ihren Namen an.</small>
+              <small class="field-error">Bitte gib deinen Namen an.</small>
             }
           </div>
 
           <div class="field">
-            <label for="vorname">Ihr Vorname <span class="req">*</span></label>
+            <label for="vorname">Dein Vorname <span class="req">*</span></label>
             <input
               id="vorname"
               type="text"
@@ -92,13 +92,13 @@
               [attr.aria-invalid]="submitted() && !vorname.trim()"
             />
             @if (submitted() && !vorname.trim()) {
-              <small class="field-error">Bitte geben Sie Ihren Vornamen an.</small>
+              <small class="field-error">Bitte gib deinen Vornamen an.</small>
             }
           </div>
         </div>
 
         <div class="field">
-          <label for="email">Ihre E-Mail-Adresse <span class="req">*</span></label>
+          <label for="email">Deine E-Mail-Adresse <span class="req">*</span></label>
           <input
             id="email"
             type="email"
@@ -112,7 +112,7 @@
           />
           @if (submitted() && !emailOk) {
             <small class="field-error">
-              Bitte geben Sie eine gültige E-Mail-Adresse an.
+              Bitte gib eine gültige E-Mail-Adresse an.
             </small>
           }
         </div>

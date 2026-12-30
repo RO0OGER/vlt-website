@@ -3,7 +3,7 @@
     <!-- Hauptüberschrift -->
     <h1>Beitrittserklärung</h1>
     <p class="beitritt-lead">
-      Möchten Sie unseren Verband unterstützen? Werden Sie Mitglied!
+      Möchtest du unseren Verband unterstützen? Werde Mitglied!
     </p>
 
     <!-- Beide Beitraege im Überblick. Abschliessen kann dieses Formular
@@ -23,10 +23,10 @@
     @if (done()) {
       <!-- Bestätigung nach dem Absenden -->
       <div class="beitritt-done" role="status">
-        <h2>Besten Dank für Ihre Anmeldung!</h2>
+        <h2>Besten Dank für deine Anmeldung!</h2>
         <p>
-          Wir haben Ihre Beitrittserklärung erhalten und melden uns mit dem
-          Kennwort für Ihr Login an Ihrer E-Mail-Adresse.
+          Wir haben deine Beitrittserklärung erhalten und melden uns mit dem
+          Kennwort für dein Login an deiner E-Mail-Adresse.
         </p>
       </div>
     } @else {
@@ -85,13 +85,13 @@
             }
           </select>
           @if (submitted() && !anrede) {
-            <small class="field-error">Bitte wählen Sie eine Anrede.</small>
+            <small class="field-error">Bitte wähle eine Anrede.</small>
           }
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="name">Ihr Name <span class="req">*</span></label>
+            <label for="name">Dein Name <span class="req">*</span></label>
             <input
               id="name"
               type="text"
@@ -103,12 +103,12 @@
               [attr.aria-invalid]="submitted() && !name.trim()"
             />
             @if (submitted() && !name.trim()) {
-              <small class="field-error">Bitte geben Sie Ihren Namen an.</small>
+              <small class="field-error">Bitte gib deinen Namen an.</small>
             }
           </div>
 
           <div class="field">
-            <label for="vorname">Ihr Vorname <span class="req">*</span></label>
+            <label for="vorname">Dein Vorname <span class="req">*</span></label>
             <input
               id="vorname"
               type="text"
@@ -120,7 +120,7 @@
               [attr.aria-invalid]="submitted() && !vorname.trim()"
             />
             @if (submitted() && !vorname.trim()) {
-              <small class="field-error">Bitte geben Sie Ihren Vornamen an.</small>
+              <small class="field-error">Bitte gib deinen Vornamen an.</small>
             }
           </div>
         </div>
@@ -139,7 +139,7 @@
           />
           @if (submitted() && !strasse.trim()) {
             <small class="field-error">
-              Bitte geben Sie Strasse und Hausnummer an.
+              Bitte gib Strasse und Hausnummer an.
             </small>
           }
         </div>
@@ -177,13 +177,13 @@
               [attr.aria-invalid]="submitted() && !ort.trim()"
             />
             @if (submitted() && !ort.trim()) {
-              <small class="field-error">Bitte geben Sie den Ort an.</small>
+              <small class="field-error">Bitte gib den Ort an.</small>
             }
           </div>
         </div>
 
         <div class="field">
-          <label for="email">Ihre E-Mail-Adresse <span class="req">*</span></label>
+          <label for="email">Deine E-Mail-Adresse <span class="req">*</span></label>
           <input
             id="email"
             type="email"
@@ -197,14 +197,14 @@
           />
           @if (submitted() && !emailOk) {
             <small class="field-error">
-              Bitte geben Sie eine gültige E-Mail-Adresse an.
+              Bitte gib eine gültige E-Mail-Adresse an.
             </small>
           }
         </div>
 
         <div class="field">
           <label for="emailPrivat">
-            Ihre private E-Mail-Adresse <span class="req">*</span>
+            Deine private E-Mail-Adresse <span class="req">*</span>
           </label>
           <input
             id="emailPrivat"
@@ -218,7 +218,7 @@
           />
           @if (submitted() && !emailPrivatOk) {
             <small class="field-error">
-              Bitte geben Sie eine gültige private E-Mail-Adresse an.
+              Bitte gib eine gültige private E-Mail-Adresse an.
             </small>
           } @else {
             <small class="field-help">
@@ -231,7 +231,7 @@
         <div class="field-row">
           <div class="field">
             <label for="geburtsdatum">
-              Ihr Geburtsdatum <span class="optional">(optional)</span>
+              Dein Geburtsdatum <span class="optional">(optional)</span>
             </label>
             <input
               id="geburtsdatum"

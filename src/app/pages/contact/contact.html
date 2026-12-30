@@ -6,9 +6,9 @@
     @if (done()) {
       <!-- Bestätigung nach dem Absenden -->
       <div class="kontakt-done" role="status">
-        <h2>Ihre Nachricht ist unterwegs.</h2>
+        <h2>Deine Nachricht ist unterwegs.</h2>
         <p>
-          Besten Dank für Ihre Anfrage. Wir melden uns an der angegebenen
+          Besten Dank für deine Anfrage. Wir melden uns an der angegebenen
           E-Mail-Adresse zurück.
         </p>
         <button type="button" class="btn btn-primary btn-lg" (click)="reset()">
@@ -17,7 +17,7 @@
       </div>
     } @else {
       <p class="kontakt-lead">
-        Haben Sie eine Frage an den Verband? Schreiben Sie uns.
+        Hast du eine Frage an den Verband? Schreib uns.
       </p>
 
       <p class="kontakt-hint">
@@ -30,7 +30,7 @@
 
       <form class="kontakt-form" (ngSubmit)="submit()" novalidate>
         <div class="field">
-          <label for="name">Ihr Name <span class="req">*</span></label>
+          <label for="name">Dein Name <span class="req">*</span></label>
           <input
             id="name"
             type="text"
@@ -42,12 +42,12 @@
             [attr.aria-invalid]="submitted() && !name.trim()"
           />
           @if (submitted() && !name.trim()) {
-            <small class="field-error">Bitte geben Sie Ihren Namen an.</small>
+            <small class="field-error">Bitte gib deinen Namen an.</small>
           }
         </div>
 
         <div class="field">
-          <label for="email">Ihre E-Mail-Adresse <span class="req">*</span></label>
+          <label for="email">Deine E-Mail-Adresse <span class="req">*</span></label>
           <input
             id="email"
             type="email"
@@ -61,7 +61,7 @@
           />
           @if (submitted() && !emailOk) {
             <small class="field-error">
-              Bitte geben Sie eine gültige E-Mail-Adresse an.
+              Bitte gib eine gültige E-Mail-Adresse an.
             </small>
           } @else {
             <small class="field-help">An diese Adresse geht unsere Antwort.</small>
@@ -82,7 +82,7 @@
         </div>
 
         <div class="field">
-          <label for="nachricht">Ihre Nachricht <span class="req">*</span></label>
+          <label for="nachricht">Deine Nachricht <span class="req">*</span></label>
           <textarea
             id="nachricht"
             name="nachricht"
@@ -94,7 +94,7 @@
           ></textarea>
           @if (submitted() && !nachricht.trim()) {
             <small class="field-error">
-              Bitte schreiben Sie uns Ihr Anliegen.
+              Bitte schreib uns dein Anliegen.
             </small>
           }
         </div>
