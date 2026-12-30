@@ -6,9 +6,9 @@
     @if (done()) {
       <!-- Bestätigung nach dem Absenden -->
       <div class="newsletter-done" role="status">
-        <h2>Danke für Ihre Anmeldung!</h2>
+        <h2>Danke für deine Anmeldung!</h2>
         <p>
-          Wir haben Ihre Angaben erhalten. Sie erhalten unseren Newsletter
+          Wir haben deine Angaben erhalten. Du erhältst unseren Newsletter
           künftig an die angegebene Adresse.
         </p>
         <button type="button" class="btn btn-primary btn-lg" (click)="reset()">
@@ -17,7 +17,7 @@
       </div>
     } @else {
       <!-- Einleitung -->
-      <h2 class="newsletter-lead">Melden Sie sich für unseren Newsletter an:</h2>
+      <h2 class="newsletter-lead">Melde dich für unseren Newsletter an:</h2>
 
       <p class="newsletter-hint">
         Felder mit einem Stern (<span class="req">*</span>) sind Pflichtfelder.
@@ -43,7 +43,7 @@
           />
           @if (submitted() && !emailOk) {
             <small class="field-error">
-              Bitte geben Sie eine gültige E-Mail-Adresse an.
+              Bitte gib eine gültige E-Mail-Adresse an.
             </small>
           }
         </div>
@@ -62,7 +62,7 @@
               [attr.aria-invalid]="submitted() && !vorname.trim()"
             />
             @if (submitted() && !vorname.trim()) {
-              <small class="field-error">Bitte geben Sie Ihren Vornamen an.</small>
+              <small class="field-error">Bitte gib deinen Vornamen an.</small>
             }
           </div>
 
@@ -79,7 +79,7 @@
               [attr.aria-invalid]="submitted() && !nachname.trim()"
             />
             @if (submitted() && !nachname.trim()) {
-              <small class="field-error">Bitte geben Sie Ihren Nachnamen an.</small>
+              <small class="field-error">Bitte gib deinen Nachnamen an.</small>
             }
           </div>
         </div>
