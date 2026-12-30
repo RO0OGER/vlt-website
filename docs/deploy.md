@@ -116,10 +116,15 @@ Kurzcheck: `https://…/api/` im Browser öffnen. In der Liste müssen
 | 5 | Knopf klicken | «Geschafft, du bist dabei!» |
 | 6 | Denselben Link nochmals öffnen und klicken | «Dieser Link ist ungültig, abgelaufen oder wurde schon verwendet …» |
 | 7 | CMS → «Neu» | Testadresse ist «Bestätigt» |
-| 8 | Dieselbe Adresse nochmals anmelden | Gleiche Meldung wie bei 1, keine neue Mail |
+| 8 | Mind. 5 Minuten warten, dieselbe Adresse nochmals anmelden | Gleiche Meldung wie bei 1. Mail «Du bist bereits für den Newsletter angemeldet», kein Link |
 | 9 | CMS → «Als Excel-Datei herunterladen», in Excel öffnen | Spalten getrennt, Umlaute korrekt |
 | 10 | «Als übertragen markieren» | Eintrag wandert zu «Übertragen» |
-| 11 | «Löschen» | Eintrag ist weg |
+| 11 | Mind. 5 Minuten warten, dieselbe Adresse nochmals anmelden | Wieder eine Bestätigungsmail mit Link. Im CMS bleibt der Eintrag vorerst «Übertragen» |
+| 12 | Link öffnen und bestätigen | Eintrag steht im CMS wieder unter «Neu» |
+| 13 | «Löschen» | Eintrag ist weg |
+
+An dieselbe Adresse geht höchstens alle 5 Minuten eine Mail. Wer schneller
+nochmals anmeldet, sieht dieselbe Meldung, bekommt aber keine Mail.
 
 Optional: In Gmail bei der Mail «Original anzeigen». Bei SPF und DKIM sollte
 «PASS» stehen, sonst landen die Mails bei vielen Empfängern im Spam.

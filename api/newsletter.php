@@ -16,7 +16,15 @@
  *   * Niemand soll herausfinden koennen, wer angemeldet ist. Die Antwort auf
  *     eine Anmeldung ist darum immer dieselbe – fuer neue, unbestaetigte und
  *     bestaetigte Adressen, und auch dann, wenn ein Programm das unsichtbare
- *     Feld ausgefuellt hat.
+ *     Feld ausgefuellt hat. Was je nach Stand geschieht, erfaehrt nur, wer
+ *     das Postfach liest:
+ *       neu oder unbestaetigt   Bestaetigungsmail mit Link
+ *       bestaetigt              Mail "Du bist bereits angemeldet"
+ *       uebertragen             Bestaetigungsmail wie neu; nach dem
+ *                               Bestaetigen wieder "Neu" im CMS, weil die
+ *                               Person sich bei Swiss Newsletter abgemeldet
+ *                               haben kann
+ *     Hoechstens eine Mail alle paar Minuten je Adresse, egal welche.
  *   * Der Bestaetigungscode steht nur in der Mail. In der Datenbank liegt
  *     sein SHA-256; wer sie liest, kann damit nichts bestaetigen.
  *   * Bestaetigt wird mit POST, nicht schon beim Oeffnen des Links. Manche
@@ -109,6 +117,32 @@ function newsletterConfirmText(string $vorname, string $link): string
         . "Verband Lehrende Technologie im kaufmännischen Umfeld (vlt)\n";
 }
 
+/** Text der Mail an eine Adresse, die schon bestaetigt angemeldet ist. */
+function newsletterAlreadyText(string $vorname): string
+{
+    return 'Hallo ' . headerValue($vorname) . "\n"
+        . "\n"
+        . "Auf verband-technologie.ch wurde diese Adresse nochmals für den Newsletter\n"
+        . "des vlt angemeldet. Du bist bereits angemeldet und musst nichts tun.\n"
+        . "\n"
+        . "Warst du das nicht? Dann kannst du diese E-Mail einfach löschen, es ändert\n"
+        . "sich nichts.\n"
+        . "\n"
+        . "Freundliche Grüsse\n"
+        . "Verband Lehrende Technologie im kaufmännischen Umfeld (vlt)\n";
+}
+
+/** Schickt den Hinweis "schon angemeldet". */
+function newsletterSendAlready(array $config, string $email, string $vorname): bool
+{
+    return sendMail(
+        $config,
+        $email,
+        'Du bist bereits für den Newsletter angemeldet',
+        newsletterAlreadyText($vorname)
+    );
+}
+
 /**
  * Wuerfelt einen Bestaetigungscode und verschickt ihn.
  *
@@ -188,7 +222,7 @@ function newsletterSignup(PDO $db, array $config): void
     }
 
     $stmt = $db->prepare(
-        'SELECT id, confirmed_at,
+        'SELECT id, vorname, confirmed_at, transferred_at,
                 (mail_sent_at IS NOT NULL
                  AND mail_sent_at > NOW() - INTERVAL ' . NEWSLETTER_RESEND_MINUTES . ' MINUTE) AS recent
            FROM newsletter_signups WHERE email = :email LIMIT 1'
@@ -217,11 +251,41 @@ function newsletterSignup(PDO $db, array $config): void
             throw $e;
         }
         $id = (int) $db->lastInsertId();
-    } elseif ($row['confirmed_at'] !== null) {
-        // Schon bestaetigt: nichts tun, aber dieselbe Antwort.
-        newsletterAccepted();
     } elseif ((bool) $row['recent']) {
-        // Eben erst eine Mail geschickt: keine zweite, dieselbe Antwort.
+        // Eben erst eine Mail an diese Adresse geschickt, gleich welche:
+        // keine zweite, dieselbe Antwort.
+        newsletterAccepted();
+    } elseif ($row['transferred_at'] !== null) {
+        /*
+         * Schon zu Swiss Newsletter uebertragen. Ob die Person dort noch
+         * eingetragen ist, weiss die Website nicht: abgemeldet wird nur
+         * bei Swiss Newsletter. Wer sich hier wieder anmeldet, wird darum
+         * behandelt wie neu – Bestaetigungsmail, und nach dem Bestaetigen
+         * steht der Eintrag im CMS wieder unter "Neu" (newsletterConfirm).
+         *
+         * Bis dahin bleibt er "uebertragen", und die Namen bleiben die
+         * alten. Wer fremde Adressen eintippt, soll an bestehenden
+         * Eintraegen nichts veraendern koennen.
+         */
+        $id   = (int) $row['id'];
+        $stmt = $db->prepare('UPDATE newsletter_signups SET ip_hash = :ip WHERE id = :id');
+        $stmt->execute([':ip' => $ipHash, ':id' => $id]);
+    } elseif ($row['confirmed_at'] !== null) {
+        /*
+         * Bestaetigt, aber noch nicht uebertragen. Auf der Seite dieselbe
+         * Antwort wie immer; die Person erfaehrt per Mail, dass sie nichts
+         * tun muss. So weiss es nur, wer das Postfach liest – und niemand
+         * wartet vergeblich auf eine Bestaetigungsmail.
+         */
+        $id   = (int) $row['id'];
+        $stmt = $db->prepare(
+            'UPDATE newsletter_signups SET ip_hash = :ip, mail_sent_at = NOW() WHERE id = :id'
+        );
+        $stmt->execute([':ip' => $ipHash, ':id' => $id]);
+
+        if (!newsletterSendAlready($config, $email, (string) $row['vorname'])) {
+            fail(503, 'Die E-Mail liess sich gerade nicht senden. Bitte versuche es später nochmals.');
+        }
         newsletterAccepted();
     } else {
         // Unbestaetigt: Namen nachfuehren, neuer Code, Mail nochmals.
@@ -240,7 +304,9 @@ function newsletterSignup(PDO $db, array $config): void
     }
 
     if (!newsletterSendCode($db, $config, $id, $email, $vorname)) {
-        fail(503, 'Die Bestätigungsmail liess sich gerade nicht senden. Bitte versuche es später nochmals.');
+        // Wortgleich mit der Meldung beim Hinweis "schon angemeldet" oben,
+        // sonst verriete der Wortlaut, welcher Fall vorlag.
+        fail(503, 'Die E-Mail liess sich gerade nicht senden. Bitte versuche es später nochmals.');
     }
 
     newsletterAccepted();
@@ -289,10 +355,12 @@ function newsletterConfirm(PDO $db, array $config): void
         'SELECT id, email, vorname, nachname
            FROM newsletter_signups
           WHERE token_hash = :hash
-            AND confirmed_at IS NULL
             AND mail_sent_at > NOW() - INTERVAL ' . NEWSLETTER_TOKEN_HOURS . ' HOUR
           LIMIT 1'
     );
+    // Kein "confirmed_at IS NULL": auch eine schon uebertragene Adresse kann
+    // einen Code haben, wenn sie sich wieder angemeldet hat. Einen Code gibt
+    // es ohnehin nur, solange eine Bestaetigung aussteht.
     $stmt->execute([':hash' => hash('sha256', $code)]);
     $row = $stmt->fetch();
 
@@ -302,9 +370,13 @@ function newsletterConfirm(PDO $db, array $config): void
 
     // token_hash in der Bedingung: wird derselbe Link zweimal gleichzeitig
     // geklickt, bestaetigt nur der erste, und der Hinweis geht einmal.
+    //
+    // transferred_at wird geleert: wer sich nach dem Uebertragen wieder
+    // angemeldet hat, steht damit im CMS wieder unter "Neu" und wird
+    // nochmals zu Swiss Newsletter uebertragen.
     $stmt = $db->prepare(
         'UPDATE newsletter_signups
-            SET confirmed_at = NOW(), token_hash = NULL
+            SET confirmed_at = NOW(), transferred_at = NULL, token_hash = NULL
           WHERE id = :id AND token_hash = :hash'
     );
     $stmt->execute([':id' => (int) $row['id'], ':hash' => hash('sha256', $code)]);
