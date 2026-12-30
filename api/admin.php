@@ -29,7 +29,8 @@
  * Zielgruppe und Zutritt.
  *
  * Dazu kommt unter /api/admin/home das Titelbild der Startseite
- * (Migration 007).
+ * (Migration 007) und unter /api/admin/newsletter die Liste der
+ * Newsletter-Anmeldungen (Migration 010).
  */
 
 declare(strict_types=1);
@@ -2222,6 +2223,104 @@ function adminDeleteUser(PDO $db, array $config, int $id, array $actor): void
     send(['data' => ['deleted' => true]], 200, 0);
 }
 
+// ── Endpunkte: Newsletter-Anmeldungen ───────────────────────
+
+/** Hoechstens so viele Eintraege auf einmal als uebertragen markieren. */
+const NEWSLETTER_BULK_MAX = 1000;
+
+/**
+ * GET /api/admin/newsletter – alle Anmeldungen, neuste zuerst.
+ *
+ * Ohne Filter auf dem Server: es sind hoechstens einige hundert Zeilen, und
+ * die Seite im CMS wechselt zwischen "Neu", "Unbestaetigt" usw., ohne jedes
+ * Mal neu zu laden. Vorher wird aufgeraeumt wie bei der Anmeldung, damit
+ * die Liste nichts zeigt, was es eigentlich nicht mehr gibt.
+ *
+ * Token und ip_hash bleiben in der Datenbank; im CMS braucht sie niemand.
+ */
+function adminListNewsletter(PDO $db): void
+{
+    newsletterCleanup($db);
+
+    $rows = $db->query(
+        'SELECT id, email, vorname, nachname, created_at, confirmed_at, transferred_at
+           FROM newsletter_signups
+          ORDER BY created_at DESC, id DESC'
+    )->fetchAll();
+
+    $data = [];
+    foreach ($rows as $row) {
+        $status = $row['transferred_at'] !== null
+            ? 'transferred'
+            : ($row['confirmed_at'] !== null ? 'confirmed' : 'unconfirmed');
+
+        $data[] = [
+            'id'            => (int) $row['id'],
+            'email'         => $row['email'],
+            'vorname'       => $row['vorname'],
+            'nachname'      => $row['nachname'],
+            'createdAt'     => $row['created_at'],
+            'confirmedAt'   => $row['confirmed_at'],
+            'transferredAt' => $row['transferred_at'],
+            'status'        => $status,
+        ];
+    }
+    send(['data' => $data], 200, 0);
+}
+
+/**
+ * PUT /api/admin/newsletter – Anmeldungen als uebertragen markieren.
+ *
+ * Body: {"ids": [3, 7, 12]}. Einer oder viele auf einmal, dieselbe Adresse.
+ * Nur bestaetigte Eintraege lassen sich markieren: eine unbestaetigte
+ * Adresse gehoert nicht zu Swiss Newsletter. Schon uebertragene behalten
+ * ihr erstes Datum – davon haengt ab, wann sie verschwinden.
+ */
+function adminTransferNewsletter(PDO $db): void
+{
+    $body = jsonBody();
+    $raw  = $body['ids'] ?? null;
+    if (!is_array($raw) || $raw === [] || count($raw) > NEWSLETTER_BULK_MAX) {
+        invalid('Bitte wählen Sie mindestens einen und höchstens ' . NEWSLETTER_BULK_MAX . ' Einträge.');
+    }
+
+    $ids = [];
+    foreach ($raw as $value) {
+        if (is_int($value) && $value > 0) {
+            $ids[] = $value;
+        } elseif (is_string($value) && ctype_digit($value) && (int) $value > 0) {
+            $ids[] = (int) $value;
+        } else {
+            invalid('Die Auswahl enthält eine ungültige Nummer.');
+        }
+    }
+    $ids = array_values(array_unique($ids));
+
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+    $stmt         = $db->prepare(
+        'UPDATE newsletter_signups
+            SET transferred_at = NOW()
+          WHERE id IN (' . $placeholders . ')
+            AND confirmed_at IS NOT NULL
+            AND transferred_at IS NULL'
+    );
+    $stmt->execute($ids);
+
+    send(['data' => ['updated' => $stmt->rowCount()]], 200, 0);
+}
+
+/** DELETE /api/admin/newsletter/{id} – eine Anmeldung entfernen. */
+function adminDeleteNewsletter(PDO $db, int $id): void
+{
+    $stmt = $db->prepare('DELETE FROM newsletter_signups WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+
+    if ($stmt->rowCount() === 0) {
+        fail(404, 'Anmeldung nicht gefunden.');
+    }
+    send(['data' => ['deleted' => true]], 200, 0);
+}
+
 // ── Router des Admin-Bereichs ───────────────────────────────
 
 /**
@@ -2322,6 +2421,22 @@ function handleAdmin(PDO $db, array $config, string $method, string $resource, ?
                 'PUT'   => adminUpdateHome($db, $base),
                 default => methodNotAllowed('GET, PUT'),
             };
+            break;
+
+        case 'newsletter':
+            // newsletterCleanup() und die Fristen stehen in newsletter.php.
+            require_once __DIR__ . '/newsletter.php';
+            if ($id === null) {
+                match ($method) {
+                    'GET'   => adminListNewsletter($db),
+                    'PUT'   => adminTransferNewsletter($db),
+                    default => methodNotAllowed('GET, PUT'),
+                };
+            } else {
+                $method === 'DELETE'
+                    ? adminDeleteNewsletter($db, $id)
+                    : methodNotAllowed('DELETE');
+            }
             break;
 
         case 'media':

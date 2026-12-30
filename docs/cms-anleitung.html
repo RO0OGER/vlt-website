@@ -83,7 +83,8 @@
     <li><b>06</b>Bildergalerien</li>
     <li><b>07</b>Bilder und Dokumente</li>
     <li><b>08</b>Kategorien und Zugänge</li>
-    <li><b>09</b>Häufige Fragen</li>
+    <li><b>09</b>Newsletter-Anmeldungen</li>
+    <li><b>10</b>Häufige Fragen</li>
   </ul>
 </div>
 
@@ -289,9 +290,45 @@
   <div class="box"><b>Sicherheit</b><p>Jede Person bekommt einen eigenen Zugang – Passwörter nie teilen. Das Startpasswort persönlich weitergeben, nicht per Gruppenchat.</p></div>
 </section>
 
-<!-- ── 9 FAQ ──────────────────────────────────────────────── -->
+<!-- ── 9 Newsletter ───────────────────────────────────────── -->
 <section class="page">
-  <p class="eyebrow">09 · Hilfe</p>
+  <p class="eyebrow">09 · Verwaltung</p>
+  <h2>Newsletter-Anmeldungen</h2>
+  <p class="lead">Wer sich auf der Website unter <code>/newsletter</code> anmeldet, erscheint im CMS unter <span class="ui">Newsletter-Anmeldungen</span> (Seitenleiste, Bereich Verwaltung). Die Website verschickt selbst keinen Newsletter: die Adressen werden von Hand zu Swiss Newsletter übertragen.</p>
+
+  <h3>So kommt eine Anmeldung herein</h3>
+  <div class="flow">
+    <span class="step">Formular ausgefüllt</span><span class="arrow">→</span>
+    <span class="step">Bestätigungsmail</span><span class="arrow">→</span>
+    <span class="step">Link bestätigt</span><span class="arrow">→</span>
+    <span class="step">Neu im CMS</span>
+  </div>
+  <p>Erst wenn die Person den Link in der Bestätigungsmail anklickt und auf der Seite <span class="ui">Anmeldung bestätigen</span> drückt, gilt die Anmeldung. So kann niemand fremde Adressen eintragen.</p>
+
+  <table>
+    <tr><th>Status</th><th>Bedeutung</th></tr>
+    <tr><td>Bestätigt</td><td>Bereit für Swiss Newsletter. Erscheint unter <span class="ui">Neu</span>.</td></tr>
+    <tr><td>Unbestätigt</td><td>Die Person hat den Link noch nicht geklickt. Nicht übertragen.</td></tr>
+    <tr><td>Übertragen</td><td>Ist in Swiss Newsletter eingetragen.</td></tr>
+  </table>
+
+  <h3>Neue Anmeldungen übertragen</h3>
+  <ol class="legend one">
+    <li><span class="n">1</span><b>Filter «Neu»</b>Ist beim Öffnen schon gewählt: alle bestätigten, noch nicht übertragenen Anmeldungen.</li>
+    <li><span class="n">2</span><b>Als Excel-Datei herunterladen</b>Lädt die Einträge der gewählten Ansicht herunter, also im Filter «Neu» genau die neuen. Die Datei öffnet sich direkt in Excel, mit E-Mail, Vorname, Nachname und Datum.</li>
+    <li><span class="n">3</span><b>In Swiss Newsletter eintragen</b>Die Datei dort importieren oder die Adressen von Hand erfassen.</li>
+    <li><span class="n">4</span><b>Als übertragen markieren</b>Einzeln mit dem Knopf in der Zeile, oder mehrere auf einmal: Haken setzen (oder <i>Alle bestätigten auswählen</i>) und <span class="ui">Auswahl als übertragen markieren</span>.</li>
+  </ol>
+  <div class="box"><b>Erst markieren, wenn die Adressen in Swiss Newsletter sind</b><p>Markierte Einträge verschwinden aus «Neu». Das Markieren lässt sich im CMS nicht rückgängig machen.</p></div>
+
+  <h3>Was von selbst verschwindet</h3>
+  <p><b>Übertragene</b> Einträge löscht die Website nach <b>3 Monaten</b>, <b>unbestätigte</b> nach <b>7 Tagen</b>. Sie brauchen also nicht aufzuräumen. Mit <span class="ui">Löschen</span> entfernen Sie einen Eintrag sofort, zum Beispiel eine offensichtliche Testanmeldung.</p>
+  <div class="box tip"><b>Abmeldungen</b><p>Abmelden geht über den Link in jedem Newsletter, also direkt bei Swiss Newsletter. Im CMS ist dafür nichts zu tun. Löschen im CMS meldet niemanden bei Swiss Newsletter ab.</p></div>
+</section>
+
+<!-- ── 10 FAQ ─────────────────────────────────────────────── -->
+<section class="page">
+  <p class="eyebrow">10 · Hilfe</p>
   <h2>Häufige Fragen</h2>
   <div class="box"><b>Meine Änderung ist nicht zu sehen.</b><p>Die Website zeigt Neues nach spätestens einer Minute. Und: Steht der Status auf <b>Öffentlich</b>?</p></div>
   <div class="box"><b>«Ohne Titel geht es nicht.»</b><p>Jeder Eintrag braucht einen Titel – Events zusätzlich Datum und Ort.</p></div>

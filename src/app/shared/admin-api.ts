@@ -254,6 +254,25 @@ export interface NewUser {
   password: string;
 }
 
+/**
+ * Stand einer Newsletter-Anmeldung: noch nicht bestaetigt, bestaetigt (und
+ * damit bereit fuer Swiss Newsletter) oder schon dorthin uebertragen.
+ */
+export type NewsletterStatus = 'unconfirmed' | 'confirmed' | 'transferred';
+
+/** Eine Newsletter-Anmeldung im CMS. */
+export interface AdminNewsletterSignup {
+  id: number;
+  email: string;
+  vorname: string;
+  nachname: string;
+  /** Zeitstempel "JJJJ-MM-TT HH:MM:SS". */
+  createdAt: string;
+  confirmedAt: string | null;
+  transferredAt: string | null;
+  status: NewsletterStatus;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AdminApi {
   private readonly http = inject(HttpClient);
@@ -391,6 +410,33 @@ export class AdminApi {
 
   removeUser(id: number): Observable<unknown> {
     return this.http.delete(`${API}/users/${id}`, { headers: this.headers() });
+  }
+
+  /** Alle Newsletter-Anmeldungen, neuste zuerst. */
+  newsletterSignups(): Observable<AdminNewsletterSignup[]> {
+    return this.unwrap<AdminNewsletterSignup[]>(
+      this.http.get<Envelope<AdminNewsletterSignup[]>>(`${API}/newsletter`, {
+        headers: this.headers(),
+      }),
+    );
+  }
+
+  /**
+   * Markiert Anmeldungen als zu Swiss Newsletter uebertragen. Die API
+   * nimmt nur bestaetigte; `updated` sagt, wie viele es waren.
+   */
+  markNewsletterTransferred(ids: number[]): Observable<{ updated: number }> {
+    return this.unwrap<{ updated: number }>(
+      this.http.put<Envelope<{ updated: number }>>(
+        `${API}/newsletter`,
+        { ids },
+        { headers: this.headers() },
+      ),
+    );
+  }
+
+  removeNewsletterSignup(id: number): Observable<unknown> {
+    return this.http.delete(`${API}/newsletter/${id}`, { headers: this.headers() });
   }
 
   /**

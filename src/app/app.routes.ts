@@ -213,6 +213,13 @@ export const routes: Routes = [
             title: 'Kategorien – VLT Admin',
           },
           {
+            // Anmeldungen aus /newsletter, zum Uebertragen in Swiss Newsletter.
+            path: 'newsletter',
+            loadComponent: () =>
+              import('./pages/admin/newsletter/newsletter-admin').then((m) => m.NewsletterAdmin),
+            title: 'Newsletter-Anmeldungen – VLT Admin',
+          },
+          {
             path: 'benutzer',
             loadComponent: () =>
               import('./pages/admin/benutzer/benutzer').then((m) => m.Benutzer),

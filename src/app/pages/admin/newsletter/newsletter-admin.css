@@ -1,0 +1,338 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding: 40px 48px;
+  max-width: 1040px;
+}
+
+.page-head {
+  margin-bottom: 26px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vlt-text);
+}
+
+.page-sub {
+  margin: 0;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--vlt-muted);
+}
+
+.alert,
+.notice {
+  margin: 0 0 20px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.alert {
+  background: #fff0f0;
+  border: 1px solid #e9b7b1;
+  color: #c0392b;
+}
+
+.notice {
+  background: #eef7ee;
+  border: 1px solid #b9dcb9;
+  color: #2d6a2d;
+}
+
+.note,
+.footnote {
+  font-size: 14px;
+  color: var(--vlt-muted);
+}
+
+.footnote {
+  margin-top: 24px;
+  font-size: 12px;
+}
+
+/* ── Filter und Aktionen ──────────────────────────────────── */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid var(--vlt-rule);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vlt-muted);
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  background: var(--vlt-bg);
+}
+
+.tabs button.active {
+  background: var(--vlt-nav);
+  color: #fff;
+}
+
+.count {
+  font-family: var(--vlt-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.btn-download,
+.btn-transfer {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-download {
+  background: var(--vlt-nav);
+  color: #fff;
+}
+
+.btn-download:hover:not(:disabled) {
+  background: var(--vlt-nav-deep);
+}
+
+.btn-transfer {
+  background: #fff;
+  border: 1px solid var(--vlt-nav);
+  color: var(--vlt-nav);
+}
+
+.btn-transfer:hover:not(:disabled) {
+  background: var(--vlt-bg);
+}
+
+.btn-download:disabled,
+.btn-transfer:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--vlt-text);
+  cursor: pointer;
+}
+
+/* ── Liste ────────────────────────────────────────────────── */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--vlt-rule);
+  border-radius: 12px;
+}
+
+/* Gleich breit mit und ohne Haken, damit die Spalten fluchten. */
+.row-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.row-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--vlt-muted);
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--vlt-card);
+  color: var(--vlt-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag-ok {
+  background: #e3f2e3;
+  color: #2d6a2d;
+}
+
+.tag-warn {
+  background: #fdf1dc;
+  color: #97671a;
+}
+
+.action {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vlt-muted);
+  cursor: pointer;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--vlt-bg);
+  color: var(--vlt-text);
+}
+
+.action-danger:hover:not(:disabled) {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+/* ── Rückfrage ────────────────────────────────────────────── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(26, 26, 40, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.confirm {
+  background: #fff;
+  border-radius: 14px;
+  padding: 26px;
+  max-width: 440px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+.confirm h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.confirm p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--vlt-muted);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-plain,
+.btn-danger {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.btn-plain {
+  background: transparent;
+  border: 1px solid var(--vlt-rule);
+  color: var(--vlt-text);
+}
+
+.btn-danger {
+  background: #c0392b;
+  border: 0;
+  color: #fff;
+}
+
+.btn-plain:disabled,
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+}

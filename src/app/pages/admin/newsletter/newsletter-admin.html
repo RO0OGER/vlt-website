@@ -1,0 +1,160 @@
+<div class="page">
+
+  <header class="page-head">
+    <div>
+      <h1>Newsletter-Anmeldungen</h1>
+      <p class="page-sub">
+        Anmeldungen aus dem Formular auf der Website. Neue Einträge herunterladen,
+        in Swiss Newsletter eintragen und hier als übertragen markieren.
+      </p>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="notice" role="status">{{ notice() }}</p>
+  }
+
+  <!-- ── Filter und Aktionen ───────────────────────────────── -->
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="Nach Status filtern">
+      <button type="button" [class.active]="filter() === 'new'" (click)="setFilter('new')">
+        Neu (bestätigt, nicht übertragen) <span class="count">{{ counts().new }}</span>
+      </button>
+      <button type="button" [class.active]="filter() === 'unconfirmed'" (click)="setFilter('unconfirmed')">
+        Unbestätigt <span class="count">{{ counts().unconfirmed }}</span>
+      </button>
+      <button type="button" [class.active]="filter() === 'transferred'" (click)="setFilter('transferred')">
+        Übertragen <span class="count">{{ counts().transferred }}</span>
+      </button>
+      <button type="button" [class.active]="filter() === 'all'" (click)="setFilter('all')">
+        Alle <span class="count">{{ counts().all }}</span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="btn-download"
+      (click)="download()"
+      [disabled]="loading() || visible().length === 0"
+    >
+      Als Excel-Datei herunterladen
+    </button>
+  </div>
+
+  @if (selectable().length > 0) {
+    <div class="bulk">
+      <label class="check">
+        <input type="checkbox" [checked]="allSelected()" (change)="toggleAll()" />
+        Alle bestätigten auswählen
+      </label>
+      <button
+        type="button"
+        class="btn-transfer"
+        (click)="markSelected()"
+        [disabled]="selected().size === 0 || transferring()"
+      >
+        {{ transferring() ? 'Wird markiert …' : 'Auswahl als übertragen markieren (' + selected().size + ')' }}
+      </button>
+    </div>
+  }
+
+  <!-- ── Liste ──────────────────────────────────────────────── -->
+  @if (loading()) {
+    <p class="note" aria-live="polite">Anmeldungen werden geladen …</p>
+  } @else if (visible().length === 0) {
+    <p class="note">
+      @switch (filter()) {
+        @case ('new') { Keine neuen Anmeldungen. Alles ist übertragen. }
+        @case ('unconfirmed') { Keine unbestätigten Anmeldungen. }
+        @case ('transferred') { Keine übertragenen Anmeldungen der letzten drei Monate. }
+        @default { Noch keine Anmeldungen. }
+      }
+    </p>
+  } @else {
+    <ul class="list">
+      @for (signup of visible(); track signup.id) {
+        <li class="row">
+          @if (signup.status === 'confirmed') {
+            <input
+              type="checkbox"
+              class="row-check"
+              [checked]="isSelected(signup.id)"
+              (change)="toggle(signup.id)"
+              [attr.aria-label]="'Auswählen: ' + signup.email"
+            />
+          } @else {
+            <span class="row-check" aria-hidden="true"></span>
+          }
+
+          <div class="row-main">
+            <p class="row-email">
+              {{ signup.email }}
+              <span
+                class="tag"
+                [class.tag-ok]="signup.status === 'confirmed'"
+                [class.tag-warn]="signup.status === 'unconfirmed'"
+              >{{ statusLabel(signup.status) }}</span>
+            </p>
+            <p class="row-meta">
+              {{ signup.vorname }} {{ signup.nachname }} · angemeldet am {{ dateLabel(signup.createdAt) }}
+              @if (signup.transferredAt) {
+                · übertragen am {{ dateLabel(signup.transferredAt) }}
+              }
+            </p>
+          </div>
+
+          @if (signup.status === 'confirmed') {
+            <button
+              type="button"
+              class="action"
+              (click)="markTransferred([signup.id])"
+              [disabled]="transferring()"
+            >
+              Als übertragen markieren
+            </button>
+          }
+          <button type="button" class="action action-danger" (click)="askDelete(signup)">
+            Löschen
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <p class="footnote">
+    Unbestätigte Anmeldungen verschwinden nach 7 Tagen, übertragene nach 3 Monaten
+    von selbst.
+  </p>
+</div>
+
+<!-- ── Rückfrage vor dem Löschen ───────────────────────────── -->
+@if (confirming(); as signup) {
+  <div class="backdrop">
+    <div
+      class="confirm"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      tabindex="-1"
+      #panel
+      (keydown)="onConfirmKeydown($event)"
+    >
+      <h2 id="confirm-title">Anmeldung löschen?</h2>
+      <p>
+        {{ signup.email }} wird aus der Liste entfernt. In Swiss Newsletter ändert sich
+        dadurch nichts: wer dort schon eingetragen ist, bleibt es.
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-plain" (click)="cancelDelete()" [disabled]="deleting()">
+          Abbrechen
+        </button>
+        <button type="button" class="btn-danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Wird gelöscht …' : 'Endgültig löschen' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
