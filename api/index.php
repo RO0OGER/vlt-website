@@ -7,10 +7,11 @@
  * passende Funktion.
  *
  * Grundsaetze:
- *   * Lesen geht nur mit GET. Geschrieben wird einzig unter /api/auth/:
- *     Anmeldung und Abmeldung pflegen die Tabelle user_tokens. Alles andere
- *     bleibt lesend, der Datenbankbenutzer braucht darueber hinaus keine
- *     Schreibrechte.
+ *   * Lesen geht nur mit GET. Geschrieben wird einzig unter /api/auth/
+ *     (Anmeldung und Abmeldung pflegen die Tabelle user_tokens) und unter
+ *     /api/newsletter (Anmeldungen in newsletter_signups, siehe
+ *     newsletter.php). Alles andere bleibt lesend, der Datenbankbenutzer
+ *     braucht darueber hinaus keine Schreibrechte.
  *   * Alle Werte aus der URL laufen ueber Prepared Statements. Nie wird ein
  *     Parameter in SQL hineinkopiert.
  *   * Fehler werden protokolliert, aber nie im Klartext ausgeliefert. Eine
@@ -1135,9 +1136,9 @@ function handleAuth(PDO $db, string $method, ?string $action): void
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-// Gelesen wird mit GET, angemeldet mit POST. PUT und DELETE gibt es einzig
-// im angemeldeten Bereich unter /api/admin/ – der Router unten laesst sie
-// nirgends sonst durch.
+// Gelesen wird mit GET, angemeldet (CMS und Newsletter) mit POST. PUT und
+// DELETE gibt es einzig im angemeldeten Bereich unter /api/admin/ – der
+// Router unten laesst sie nirgends sonst durch.
 if (!in_array($method, ['GET', 'POST', 'PUT', 'DELETE'], true)) {
     header('Allow: GET, POST, PUT, DELETE');
     fail(405, 'Diese Methode wird nicht unterstützt.');
@@ -1177,14 +1178,20 @@ try {
         fail(404, 'Nicht gefunden.');
     }
 
-    // Ausserhalb von Anmeldung und CMS bleibt es beim reinen Lesen.
-    if ($resource !== 'auth' && $method !== 'GET') {
+    // Ausserhalb von Anmeldung, Newsletter und CMS bleibt es beim reinen Lesen.
+    if (!in_array($resource, ['auth', 'newsletter'], true) && $method !== 'GET') {
         methodNotAllowed('GET');
     }
 
     switch ($resource) {
         case 'auth':
             handleAuth($db, $method, $item);
+            break;
+        case 'newsletter':
+            // Erst hier eingebunden, wie admin.php: die Lese-API laeuft
+            // auch dann weiter, wenn mit dieser Datei etwas nicht stimmt.
+            require_once __DIR__ . '/newsletter.php';
+            handleNewsletter($db, $config, $method, $item);
             break;
         case 'posts':
             $item === null ? listPosts($db, $base) : showPost($db, $item, $base);
@@ -1227,6 +1234,7 @@ try {
                         '/api/categories',
                         '/api/pages/{slug}', '/api/albums', '/api/albums/{slug}',
                         '/api/board', '/api/links', '/api/home',
+                        'POST /api/newsletter', 'POST /api/newsletter/confirm',
                     ],
                 ],
             ]);
